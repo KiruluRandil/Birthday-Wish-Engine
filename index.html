@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Birthday Wish Engine — Liquid Glass Studio</title>
+
+    <!-- Browser Tab & iPhone Home Screen App Icon -->
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Wish Engine">
     
     <!-- SheetJS for Excel/CSV parsing -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -21,14 +28,12 @@
             --text-secondary: rgba(235, 240, 255, 0.65);
             --text-muted: rgba(235, 240, 255, 0.45);
             
-            /* True Refractive Liquid Glass Layers */
-            --glass-surface: rgba(22, 27, 42, 0.42);
-            --glass-surface-elevated: rgba(28, 34, 54, 0.52);
+            --glass-surface: rgba(22, 27, 42, 0.44);
+            --glass-surface-elevated: rgba(28, 34, 54, 0.54);
             --glass-tile: rgba(255, 255, 255, 0.05);
             --glass-tile-hover: rgba(255, 255, 255, 0.10);
             --glass-input: rgba(10, 13, 22, 0.48);
             
-            /* Specular Rim Lighting & Refraction Shadows */
             --glass-border: rgba(255, 255, 255, 0.16);
             --glass-border-strong: rgba(255, 255, 255, 0.28);
             --glass-specular-top: rgba(255, 255, 255, 0.34);
@@ -39,7 +44,6 @@
                 inset 0 -1.5px 2px var(--glass-specular-bottom);
             --glass-glint: rgba(255, 255, 255, 0.12);
 
-            /* Liquid Accents */
             --accent: #0a84ff;
             --accent-secondary: #5e5ce6;
             --accent-glow: rgba(10, 132, 255, 0.42);
@@ -48,7 +52,6 @@
             --chip-bg: rgba(10, 132, 255, 0.18);
             --chip-border: rgba(10, 132, 255, 0.35);
 
-            /* Vibrant Moving Aurora Orbs (Visible through the glass) */
             --orb-1: radial-gradient(circle, rgba(10, 132, 255, 0.62) 0%, rgba(10, 132, 255, 0) 70%);
             --orb-2: radial-gradient(circle, rgba(191, 90, 242, 0.55) 0%, rgba(191, 90, 242, 0) 70%);
             --orb-3: radial-gradient(circle, rgba(48, 209, 88, 0.40) 0%, rgba(48, 209, 88, 0) 70%);
@@ -61,14 +64,12 @@
             --text-secondary: rgba(20, 25, 40, 0.68);
             --text-muted: rgba(20, 25, 40, 0.48);
 
-            /* True Refractive Liquid Glass Layers (Light) */
-            --glass-surface: rgba(255, 255, 255, 0.44);
-            --glass-surface-elevated: rgba(255, 255, 255, 0.62);
+            --glass-surface: rgba(255, 255, 255, 0.46);
+            --glass-surface-elevated: rgba(255, 255, 255, 0.64);
             --glass-tile: rgba(255, 255, 255, 0.42);
             --glass-tile-hover: rgba(255, 255, 255, 0.72);
             --glass-input: rgba(255, 255, 255, 0.65);
 
-            /* Specular Rim Lighting & Refraction Shadows */
             --glass-border: rgba(255, 255, 255, 0.78);
             --glass-border-strong: rgba(255, 255, 255, 0.95);
             --glass-specular-top: rgba(255, 255, 255, 0.95);
@@ -79,7 +80,6 @@
                 inset 0 -1.5px 2px var(--glass-specular-bottom);
             --glass-glint: rgba(255, 255, 255, 0.55);
 
-            /* Liquid Accents */
             --accent: #0071e3;
             --accent-secondary: #5856d6;
             --accent-glow: rgba(0, 113, 227, 0.32);
@@ -88,7 +88,6 @@
             --chip-bg: rgba(0, 113, 227, 0.12);
             --chip-border: rgba(0, 113, 227, 0.25);
 
-            /* Vibrant Moving Aurora Orbs (High saturation so glass refraction pops) */
             --orb-1: radial-gradient(circle, rgba(56, 152, 255, 0.65) 0%, rgba(56, 152, 255, 0) 70%);
             --orb-2: radial-gradient(circle, rgba(175, 82, 222, 0.52) 0%, rgba(175, 82, 222, 0) 70%);
             --orb-3: radial-gradient(circle, rgba(52, 199, 89, 0.42) 0%, rgba(52, 199, 89, 0) 70%);
@@ -118,9 +117,7 @@
             transition: background-color 0.5s var(--spring), color 0.4s ease;
         }
 
-        /* =========================================================
-           LIVING LIQUID MESH BACKGROUND (DRIVES GLASS REFRACTION)
-           ========================================================= */
+        /* Living Liquid Mesh Background */
         .liquid-backdrop {
             position: fixed;
             inset: 0;
@@ -133,7 +130,7 @@
             position: absolute;
             border-radius: 50%;
             will-change: transform;
-            filter: blur(45px);
+            filter: blur(42px);
         }
 
         .orb-a {
@@ -195,13 +192,10 @@
             100% { transform: translate3d(12vw, 10vh, 0) scale(1.15); }
         }
 
-        /* =========================================================
-           RESPONSIVE APP SHELL (DESKTOP STUDIO + MOBILE SAFE)
-           ========================================================= */
         .app-shell {
             max-width: 1080px;
             margin: 0 auto;
-            padding: 20px 20px calc(36px + env(safe-area-inset-bottom));
+            padding: calc(16px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom));
             display: flex;
             flex-direction: column;
             min-height: 100vh;
@@ -213,7 +207,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Top Glass Navigation Bar */
         .top-nav {
             display: flex;
             align-items: center;
@@ -229,8 +222,8 @@
             padding: 8px 16px;
             border-radius: 999px;
             background: var(--glass-surface);
-            backdrop-filter: blur(28px) saturate(200%);
-            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            backdrop-filter: blur(24px) saturate(190%);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
             border: 1px solid var(--glass-border);
             box-shadow: var(--glass-shadow);
             font-size: 13px;
@@ -253,7 +246,6 @@
             50% { transform: scale(1.35); opacity: 0.65; }
         }
 
-        /* Liquid Glass Theme Switch Button */
         .theme-toggle {
             position: relative;
             overflow: hidden;
@@ -264,8 +256,8 @@
             padding: 8px 16px;
             border-radius: 999px;
             background: var(--glass-surface-elevated);
-            backdrop-filter: blur(30px) saturate(210%);
-            -webkit-backdrop-filter: blur(30px) saturate(210%);
+            backdrop-filter: blur(24px) saturate(190%);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
             border: 1px solid var(--glass-border-strong);
             box-shadow: var(--glass-shadow);
             color: var(--text-primary);
@@ -276,13 +268,8 @@
             transition: transform 0.25s var(--bounce), background 0.3s ease;
         }
 
-        .theme-toggle:hover {
-            transform: translateY(-1px);
-        }
-
-        .theme-toggle:active {
-            transform: scale(0.94);
-        }
+        .theme-toggle:hover { transform: translateY(-1px); }
+        .theme-toggle:active { transform: scale(0.94); }
 
         .theme-icon {
             display: flex;
@@ -291,11 +278,8 @@
             transition: transform 0.5s var(--bounce);
         }
 
-        .theme-toggle:hover .theme-icon {
-            transform: rotate(25deg);
-        }
+        .theme-toggle:hover .theme-icon { transform: rotate(25deg); }
 
-        /* Hero Section */
         .hero {
             text-align: center;
             margin-bottom: 28px;
@@ -316,14 +300,11 @@
             font-weight: 400;
         }
 
-        /* =========================================================
-           REFRACTIVE LIQUID GLASS CONTAINERS
-           ========================================================= */
         .liquid-panel {
             position: relative;
             background: var(--glass-surface);
-            backdrop-filter: blur(36px) saturate(210%);
-            -webkit-backdrop-filter: blur(36px) saturate(210%);
+            backdrop-filter: blur(32px) saturate(200%);
+            -webkit-backdrop-filter: blur(32px) saturate(200%);
             border: 1px solid var(--glass-border);
             border-radius: 32px;
             padding: 26px;
@@ -333,7 +314,6 @@
             transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        /* Dynamic cursor/touch specular sheen */
         .liquid-panel::before,
         .member-card::before {
             content: "";
@@ -350,7 +330,6 @@
             transition: opacity 0.3s ease;
         }
 
-        /* Upload Grid (2 columns on Desktop, 1 column on Mobile) */
         .upload-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -375,8 +354,6 @@
             padding: 24px 18px;
             border-radius: 24px;
             background: var(--glass-tile);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
             border: 1.5px dashed var(--glass-border-strong);
             box-shadow: inset 0 1px 1px var(--glass-specular-top);
             cursor: pointer;
@@ -390,9 +367,7 @@
             transform: translateY(-2px);
         }
 
-        .drop-tile:active {
-            transform: scale(0.98);
-        }
+        .drop-tile:active { transform: scale(0.98); }
 
         .drop-tile.has-file {
             border-style: solid;
@@ -424,13 +399,8 @@
             transition: transform 0.35s var(--bounce);
         }
 
-        .drop-tile:hover .tile-icon {
-            transform: scale(1.08) translateY(-2px);
-        }
-
-        .drop-tile.has-file .tile-icon {
-            color: var(--success);
-        }
+        .drop-tile:hover .tile-icon { transform: scale(1.08) translateY(-2px); }
+        .drop-tile.has-file .tile-icon { color: var(--success); }
 
         .tile-title {
             font-size: 15px;
@@ -448,7 +418,6 @@
             white-space: nowrap;
         }
 
-        /* Collapsible Settings Drawer */
         .settings-toggle {
             width: 100%;
             min-height: 48px;
@@ -468,17 +437,10 @@
             transition: background 0.25s ease;
         }
 
-        .settings-toggle:hover {
-            background: var(--glass-tile-hover);
-        }
+        .settings-toggle:hover { background: var(--glass-tile-hover); }
 
-        .chevron {
-            transition: transform 0.4s var(--spring);
-        }
-
-        .settings-toggle.open .chevron {
-            transform: rotate(180deg);
-        }
+        .chevron { transition: transform 0.4s var(--spring); }
+        .settings-toggle.open .chevron { transform: rotate(180deg); }
 
         .settings-drawer {
             display: grid;
@@ -486,13 +448,8 @@
             transition: grid-template-rows 0.42s var(--spring);
         }
 
-        .settings-drawer.open {
-            grid-template-rows: 1fr;
-        }
-
-        .settings-inner {
-            overflow: hidden;
-        }
+        .settings-drawer.open { grid-template-rows: 1fr; }
+        .settings-inner { overflow: hidden; }
 
         .coords-grid {
             display: grid;
@@ -521,7 +478,6 @@
             padding-left: 4px;
         }
 
-        /* 16px font-size prevents iOS Safari auto-zoom */
         .field-box input[type="number"],
         .field-box input[type="color"] {
             width: 100%;
@@ -530,8 +486,6 @@
             border-radius: 15px;
             border: 1px solid var(--glass-border);
             background: var(--glass-input);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             font-size: 16px;
             font-family: inherit;
             color: var(--text-primary);
@@ -545,9 +499,6 @@
             box-shadow: 0 0 0 3px var(--accent-glow);
         }
 
-        /* =========================================================
-           LIQUID GLASS APPLE-LIKE BUTTONS (SPECULAR & TRANSLUCENT)
-           ========================================================= */
         .liquid-btn-primary {
             position: relative;
             overflow: hidden;
@@ -559,11 +510,9 @@
             border: 1px solid rgba(255, 255, 255, 0.42);
             background: linear-gradient(
                 135deg,
-                rgba(10, 132, 255, 0.78) 0%,
-                rgba(94, 92, 230, 0.72) 100%
+                rgba(10, 132, 255, 0.85) 0%,
+                rgba(94, 92, 230, 0.80) 100%
             );
-            backdrop-filter: blur(24px) saturate(200%);
-            -webkit-backdrop-filter: blur(24px) saturate(200%);
             color: #ffffff;
             font-size: 16px;
             font-weight: 600;
@@ -580,7 +529,6 @@
             gap: 10px;
         }
 
-        /* Top glass curvature gloss */
         .liquid-btn-primary::before {
             content: "";
             position: absolute;
@@ -593,7 +541,6 @@
             pointer-events: none;
         }
 
-        /* Continuous subtle liquid shimmer sweep */
         .liquid-btn-primary::after {
             content: "";
             position: absolute;
@@ -620,13 +567,8 @@
                 inset 0 -2px 4px rgba(0, 0, 0, 0.28);
         }
 
-        .liquid-btn-primary:active {
-            transform: scale(0.96);
-        }
+        .liquid-btn-primary:active { transform: scale(0.96); }
 
-        /* =========================================================
-           RESULTS GRID (DESKTOP MULTI-COLUMN / MOBILE 1-COLUMN)
-           ========================================================= */
         #results {
             margin-top: 28px;
             display: grid;
@@ -643,14 +585,13 @@
             }
         }
 
-        /* Individual Member Liquid Glass Card */
         .member-card {
             position: relative;
             width: 100%;
             max-width: 430px;
             background: var(--glass-surface-elevated);
-            backdrop-filter: blur(36px) saturate(210%);
-            -webkit-backdrop-filter: blur(36px) saturate(210%);
+            backdrop-filter: blur(28px) saturate(195%);
+            -webkit-backdrop-filter: blur(28px) saturate(195%);
             border: 1px solid var(--glass-border-strong);
             border-radius: 32px;
             padding: 22px 18px 24px;
@@ -660,8 +601,8 @@
             align-items: center;
             overflow: hidden;
             opacity: 0;
-            transform: translateY(24px) scale(0.97);
-            animation: cardFloatIn 0.65s var(--spring) forwards;
+            transform: translateY(20px) scale(0.98);
+            animation: cardFloatIn 0.55s var(--spring) forwards;
         }
 
         @keyframes cardFloatIn {
@@ -719,7 +660,6 @@
             width: 100%;
         }
 
-        /* Touch-Locked Canvas Stage for Peak Mobile Gestures */
         .canvas-stage {
             width: 100%;
             display: flex;
@@ -738,7 +678,6 @@
             border: 1px solid var(--glass-border-strong);
         }
 
-        /* Liquid Glass Card Action Pills */
         .card-actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -761,8 +700,6 @@
             align-items: center;
             justify-content: center;
             gap: 7px;
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
             transition: transform 0.24s var(--bounce), box-shadow 0.25s ease, background 0.25s ease;
         }
 
@@ -778,11 +715,8 @@
             pointer-events: none;
         }
 
-        .liquid-pill-btn:active {
-            transform: scale(0.94);
-        }
+        .liquid-pill-btn:active { transform: scale(0.94); }
 
-        /* Crystal Glass Secondary Pill (Replace Photo) */
         .btn-glass-replace {
             background: var(--glass-tile-hover);
             color: var(--text-primary);
@@ -800,12 +734,11 @@
                 inset 0 1px 1.5px var(--glass-specular-top);
         }
 
-        /* Liquid Sapphire Primary Pill (Save Image) */
         .btn-glass-save {
             background: linear-gradient(
                 135deg,
-                rgba(10, 132, 255, 0.80) 0%,
-                rgba(94, 92, 230, 0.75) 100%
+                rgba(10, 132, 255, 0.85) 0%,
+                rgba(94, 92, 230, 0.80) 100%
             );
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.42);
@@ -822,7 +755,6 @@
                 inset 0 1.5px 1.5px rgba(255, 255, 255, 0.8);
         }
 
-        /* Loading & Empty States */
         .status-card {
             grid-column: 1 / -1;
             width: 100%;
@@ -831,8 +763,8 @@
             padding: 36px 24px;
             border-radius: 28px;
             background: var(--glass-surface-elevated);
-            backdrop-filter: blur(28px) saturate(200%);
-            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
             border: 1px solid var(--glass-border-strong);
             box-shadow: var(--glass-shadow);
             color: var(--text-secondary);
@@ -849,13 +781,8 @@
             animation: spin 0.8s linear infinite;
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* =========================================================
-           MINIMAL GLASS FOOTER
-           ========================================================= */
         .site-footer {
             margin-top: auto;
             padding-top: 44px;
@@ -867,8 +794,8 @@
             padding: 10px 22px;
             border-radius: 999px;
             background: var(--glass-surface);
-            backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
             border: 1px solid var(--glass-border);
             box-shadow: var(--glass-shadow);
             font-size: 13px;
@@ -877,43 +804,32 @@
             letter-spacing: 0.2px;
         }
 
-        /* Mobile-Specific Polish (Preserving Desktop Layout) */
-        @media (max-width: 520px) {
-            .app-shell {
-                padding: 14px 12px calc(28px + env(safe-area-inset-bottom));
-            }
-            .top-nav {
-                margin-bottom: 18px;
-            }
-            .brand-pill {
-                padding: 7px 12px;
-                font-size: 12px;
-            }
-            .theme-toggle {
-                padding: 7px 13px;
-                font-size: 12.5px;
-            }
+        /* Mobile GPU & Touch Optimization (Preserves Desktop Layout) */
+        @media (max-width: 768px) {
             .liquid-panel {
-                padding: 18px 14px;
-                border-radius: 26px;
+                backdrop-filter: blur(20px) saturate(180%);
+                -webkit-backdrop-filter: blur(20px) saturate(180%);
             }
             .member-card {
-                padding: 16px 12px 18px;
-                border-radius: 26px;
+                backdrop-filter: blur(18px) saturate(180%);
+                -webkit-backdrop-filter: blur(18px) saturate(180%);
             }
-            .card-actions {
-                gap: 8px;
-            }
-            .liquid-pill-btn {
-                font-size: 13.5px;
-                padding: 10px 10px;
-            }
+        }
+
+        @media (max-width: 520px) {
+            .app-shell { padding: calc(12px + env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom)); }
+            .top-nav { margin-bottom: 18px; }
+            .brand-pill { padding: 7px 12px; font-size: 12px; }
+            .theme-toggle { padding: 7px 13px; font-size: 12.5px; }
+            .liquid-panel { padding: 18px 14px; border-radius: 26px; }
+            .member-card { padding: 16px 12px 18px; border-radius: 26px; }
+            .card-actions { gap: 8px; }
+            .liquid-pill-btn { font-size: 13.5px; padding: 10px 10px; }
         }
     </style>
 </head>
 <body>
 
-<!-- Moving Liquid Ambient Background -->
 <div class="liquid-backdrop">
     <div class="liquid-orb orb-a"></div>
     <div class="liquid-orb orb-b"></div>
@@ -922,7 +838,6 @@
 </div>
 
 <div class="app-shell">
-    <!-- Top Glass Bar -->
     <nav class="top-nav">
         <div class="brand-pill">
             <span class="pulse-dot"></span>
@@ -931,7 +846,6 @@
 
         <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle color theme">
             <span class="theme-icon" id="themeIcon">
-                <!-- Sun icon shown in dark mode to switch to light -->
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
             </span>
             <span id="themeLabel">Light Mode</span>
@@ -945,7 +859,6 @@
 
     <section class="liquid-panel" id="mainPanel">
         <div class="upload-grid">
-            <!-- Template Upload Tile -->
             <div class="drop-tile" id="templateTile">
                 <input type="file" id="templateUpload" accept="image/*">
                 <div class="tile-icon">
@@ -955,7 +868,6 @@
                 <div class="tile-sub" id="templateLabel">Tap to select JPEG or PNG</div>
             </div>
 
-            <!-- Excel Upload Tile -->
             <div class="drop-tile" id="excelTile">
                 <input type="file" id="excelUpload" accept=".xlsx, .xls, .csv">
                 <div class="tile-icon">
@@ -966,7 +878,6 @@
             </div>
         </div>
 
-        <!-- Collapsible Anchor & Style Drawer -->
         <button type="button" class="settings-toggle" id="settingsToggle" onclick="toggleSettings()">
             <span>Default Positions & Text Style</span>
             <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -1007,7 +918,7 @@
             </div>
         </div>
 
-        <button type="button" class="liquid-btn-primary" onclick="generateWishes()">
+        <button type="button" class="liquid-btn-primary" id="generateBtn" onclick="generateWishes()">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
             Generate Next 7 Days
         </button>
@@ -1022,8 +933,14 @@
 
 <script>
     // =========================================================
-    // THEME ENGINE (DARK DEFAULT + SAFE SANDBOXED STORAGE)
+    // IOS WEBKIT MEMORY PROTECTION FOR FABRIC.JS
+    // Prevents 9x Retina buffer bloat & duplicate cache canvases
     // =========================================================
+    if (window.fabric) {
+        fabric.Object.prototype.objectCaching = false;
+        fabric.textureSize = 2048;
+    }
+
     const sunSVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
     const moonSVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
@@ -1046,7 +963,6 @@
         applyTheme(current === 'dark' ? 'light' : 'dark');
     }
 
-    // Initialize Dark Theme as default unless user explicitly switched
     (function initTheme() {
         let saved = 'dark';
         try {
@@ -1056,10 +972,8 @@
         applyTheme(saved);
     })();
 
-    // =========================================================
-    // SPECULAR LIQUID GLASS POINTER TRACKING
-    // =========================================================
     function attachGlassSpecular(el) {
+        if (window.matchMedia('(pointer: coarse)').matches) return;
         const updateGlint = (clientX, clientY) => {
             const rect = el.getBoundingClientRect();
             const x = ((clientX - rect.left) / rect.width) * 100;
@@ -1071,9 +985,6 @@
     }
     attachGlassSpecular(document.getElementById('mainPanel'));
 
-    // =========================================================
-    // FILE INPUT FEEDBACK & SETTINGS DRAWER
-    // =========================================================
     document.getElementById('templateUpload').addEventListener('change', function(e) {
         const file = e.target.files[0];
         const tile = document.getElementById('templateTile');
@@ -1105,9 +1016,6 @@
         document.getElementById('settingsDrawer').classList.toggle('open');
     }
 
-    // =========================================================
-    // GOOGLE DRIVE & IMAGE PROXY ENGINE
-    // =========================================================
     function getDriveIdOrUrl(url) {
         if (!url) return null;
         const cleanUrl = String(url).trim();
@@ -1119,22 +1027,81 @@
         return cleanUrl;
     }
 
+    // =========================================================
+    // MEMORY-SAFE IMAGE DOWNSCALING FOR MOBILE SAFARI
+    // =========================================================
+    function resizeImageElement(imgEl, maxDimension) {
+        return new Promise((resolve) => {
+            const origW = imgEl.naturalWidth || imgEl.width;
+            const origH = imgEl.naturalHeight || imgEl.height;
+            const maxSide = Math.max(origW, origH);
+
+            if (!maxSide || maxSide <= maxDimension) {
+                return resolve({ img: imgEl, scale: 1 });
+            }
+
+            const scale = maxDimension / maxSide;
+            const targetW = Math.round(origW * scale);
+            const targetH = Math.round(origH * scale);
+
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = targetW;
+            tempCanvas.height = targetH;
+            const ctx = tempCanvas.getContext('2d');
+            ctx.drawImage(imgEl, 0, 0, targetW, targetH);
+
+            const scaledImg = new Image();
+            scaledImg.onload = () => {
+                // Zero out temp canvas immediately so iOS WebKit frees backing store
+                tempCanvas.width = 0;
+                tempCanvas.height = 0;
+                resolve({ img: scaledImg, scale });
+            };
+            scaledImg.onerror = () => {
+                tempCanvas.width = 0;
+                tempCanvas.height = 0;
+                resolve({ img: imgEl, scale: 1 });
+            };
+            scaledImg.src = tempCanvas.toDataURL('image/png');
+        });
+    }
+
+    function loadTemplateSafely(file) {
+        return new Promise((resolve, reject) => {
+            const objUrl = URL.createObjectURL(file);
+            const rawImg = new Image();
+            rawImg.onload = async () => {
+                URL.revokeObjectURL(objUrl);
+                // Cap at 1440px on mobile (2048px on desktop) & scale coordinates proportionally
+                const isMobile = window.innerWidth <= 768;
+                const maxTemplateDim = isMobile ? 1440 : 2048;
+                const result = await resizeImageElement(rawImg, maxTemplateDim);
+                resolve(result);
+            };
+            rawImg.onerror = () => {
+                URL.revokeObjectURL(objUrl);
+                reject(new Error("Could not read template image."));
+            };
+            rawImg.src = objUrl;
+        });
+    }
+
     function loadImageSafe(source) {
         return new Promise((resolve, reject) => {
             let urlsToTry = [];
-            if (!source.startsWith("http") && !source.startsWith("data:")) {
+            if (!source.startsWith("http") && !source.startsWith("data:") && !source.startsWith("blob:")) {
                 const driveUrl = `https://drive.google.com/uc?export=view&id=${source}`;
                 urlsToTry = [
-                    `https://wsrv.nl/?url=${encodeURIComponent(driveUrl)}`,
+                    `https://wsrv.nl/?url=${encodeURIComponent(driveUrl)}&w=700&output=png`,
                     `https://api.allorigins.win/raw?url=${encodeURIComponent(driveUrl)}`,
                     `https://corsproxy.io/?${encodeURIComponent(driveUrl)}`
                 ];
-            } else if (source.startsWith("data:")) {
+            } else if (source.startsWith("data:") || source.startsWith("blob:")) {
                 urlsToTry = [source];
             } else {
                 urlsToTry = [
+                    `https://wsrv.nl/?url=${encodeURIComponent(source)}&w=700&output=png`,
                     source,
-                    `https://wsrv.nl/?url=${encodeURIComponent(source)}`,
                     `https://api.allorigins.win/raw?url=${encodeURIComponent(source)}`
                 ];
             }
@@ -1145,10 +1112,14 @@
                     return reject(new Error("All image proxies failed."));
                 }
                 const img = new Image();
-                if (!urlsToTry[currentIndex].startsWith("data:")) {
+                if (!urlsToTry[currentIndex].startsWith("data:") && !urlsToTry[currentIndex].startsWith("blob:")) {
                     img.crossOrigin = "Anonymous";
                 }
-                img.onload = () => resolve(img);
+                img.onload = async () => {
+                    // Downscale member portraits to max 680px so 12MP camera photos never crash iOS
+                    const { img: lightImg } = await resizeImageElement(img, 680);
+                    resolve(lightImg);
+                };
                 img.onerror = () => { currentIndex++; tryNext(); };
                 img.src = urlsToTry[currentIndex];
             }
@@ -1156,9 +1127,6 @@
         });
     }
 
-    // =========================================================
-    // 7-DAY CHRONOLOGICAL DATE ENGINE
-    // =========================================================
     function extractMonthAndDay(dateStr) {
         if (!dateStr) return null;
         let str = String(dateStr).trim();
@@ -1194,21 +1162,33 @@
             top: top,
             originX: 'center',
             originY: 'center',
+            objectCaching: false,
             cornerColor: '#ffffff',
             cornerStrokeColor: '#0a84ff',
             borderColor: '#0a84ff',
             cornerSize: 26,
-            touchCornerSize: 46, // Extra-large touch target for iPhone fingers
+            touchCornerSize: 46,
             cornerStyle: 'circle',
-            transparentCorners: false,
-            shadow: new fabric.Shadow({ color: 'rgba(0,0,0,0.24)', blur: 20 })
+            transparentCorners: false
         });
         fabImg.scaleToWidth(targetWidth);
         return fabImg;
     }
 
-    // Keep track of active canvases for responsive resize scaling
     const activeCanvases = [];
+
+    function disposeActiveCanvases() {
+        while (activeCanvases.length > 0) {
+            const entry = activeCanvases.pop();
+            try {
+                const lower = entry.fabCanvas.lowerCanvasEl;
+                const upper = entry.fabCanvas.upperCanvasEl;
+                entry.fabCanvas.dispose();
+                if (lower) { lower.width = 0; lower.height = 0; }
+                if (upper) { upper.width = 0; upper.height = 0; }
+            } catch (e) {}
+        }
+    }
 
     function syncCanvasDisplaySize(entry) {
         const { fabCanvas, stage, origW, origH } = entry;
@@ -1224,24 +1204,26 @@
         activeCanvases.forEach(syncCanvasDisplaySize);
     });
 
-    // =========================================================
-    // MAIN GENERATION WORKFLOW
-    // =========================================================
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
     async function generateWishes() {
         const templateInput = document.getElementById('templateUpload');
         const excelInput = document.getElementById('excelUpload');
+        const genBtn = document.getElementById('generateBtn');
         
         if (!templateInput.files[0] || !excelInput.files[0]) {
             alert("Please choose both your Universal Template and Member Data Sheet first.");
             return;
         }
 
+        genBtn.disabled = true;
         const resultsContainer = document.getElementById('results');
-        activeCanvases.length = 0;
+        disposeActiveCanvases();
+
         resultsContainer.innerHTML = `
             <div class="status-card">
                 <div class="spinner"></div>
-                <div>Scanning birthdays & refracting cards...</div>
+                <div>Scanning birthdays & preparing studio...</div>
             </div>
         `;
 
@@ -1290,14 +1272,6 @@
 
             upcomingBirthdays.sort((a, b) => a.daysUntil - b.daysUntil);
 
-            const templateBase64 = await new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.onload = (e) => resolve(e.target.result);
-                reader.readAsDataURL(templateInput.files[0]);
-            });
-
-            resultsContainer.innerHTML = '';
-
             if (upcomingBirthdays.length === 0) {
                 resultsContainer.innerHTML = `
                     <div class="status-card">
@@ -1305,16 +1279,24 @@
                         No members found celebrating in the next 7 days.
                     </div>
                 `;
+                genBtn.disabled = false;
                 return;
             }
 
-            const nameX = parseInt(document.getElementById('nameX').value, 10);
-            const nameY = parseInt(document.getElementById('nameY').value, 10);
-            const fontSize = parseInt(document.getElementById('fontSize').value, 10);
+            // Load & memory-optimize template once for all cards
+            const { img: templateImgEl, scale: coordScale } = await loadTemplateSafely(templateInput.files[0]);
+
+            resultsContainer.innerHTML = '';
+
+            // Scale default coordinates proportionally if an ultra-high-res template was normalized
+            const nameX = Math.round(parseInt(document.getElementById('nameX').value, 10) * coordScale);
+            const nameY = Math.round(parseInt(document.getElementById('nameY').value, 10) * coordScale);
+            const fontSize = Math.round(parseInt(document.getElementById('fontSize').value, 10) * coordScale);
             const textColor = document.getElementById('textColor').value;
-            const photoX = parseInt(document.getElementById('photoX').value, 10);
-            const photoY = parseInt(document.getElementById('photoY').value, 10);
-            const photoW = parseInt(document.getElementById('photoW').value, 10);
+            const photoX = Math.round(parseInt(document.getElementById('photoX').value, 10) * coordScale);
+            const photoY = Math.round(parseInt(document.getElementById('photoY').value, 10) * coordScale);
+            const photoW = Math.round(parseInt(document.getElementById('photoW').value, 10) * coordScale);
+            const textBoxW = Math.round(400 * coordScale);
 
             for (let i = 0; i < upcomingBirthdays.length; i++) {
                 const data = upcomingBirthdays[i];
@@ -1327,7 +1309,7 @@
 
                 const card = document.createElement('article');
                 card.className = 'member-card';
-                card.style.animationDelay = `${i * 0.08}s`;
+                card.style.animationDelay = `${i * 0.06}s`;
                 attachGlassSpecular(card);
 
                 const cardTop = document.createElement('div');
@@ -1390,112 +1372,156 @@
 
                 resultsContainer.appendChild(card);
 
-                const fabCanvas = new fabric.Canvas(canvasId, { preserveObjectStacking: true });
+                // enableRetinaScaling: false cuts iOS canvas memory by 9x
+                const fabCanvas = new fabric.Canvas(canvasId, {
+                    preserveObjectStacking: true,
+                    enableRetinaScaling: false
+                });
                 let currentPhotoObj = null;
 
-                fabric.Image.fromURL(templateBase64, function(bgImg) {
-                    fabCanvas.setWidth(bgImg.width);
-                    fabCanvas.setHeight(bgImg.height);
+                const tplW = templateImgEl.naturalWidth || templateImgEl.width;
+                const tplH = templateImgEl.naturalHeight || templateImgEl.height;
 
-                    const canvasEntry = {
-                        fabCanvas,
-                        stage,
-                        origW: bgImg.width,
-                        origH: bgImg.height
-                    };
-                    activeCanvases.push(canvasEntry);
-                    syncCanvasDisplaySize(canvasEntry);
+                fabCanvas.setWidth(tplW);
+                fabCanvas.setHeight(tplH);
 
-                    fabCanvas.setBackgroundImage(bgImg, fabCanvas.renderAll.bind(fabCanvas));
+                const canvasEntry = {
+                    fabCanvas,
+                    stage,
+                    origW: tplW,
+                    origH: tplH
+                };
+                activeCanvases.push(canvasEntry);
+                syncCanvasDisplaySize(canvasEntry);
 
-                    const textObj = new fabric.Textbox(data.name, {
-                        left: nameX,
-                        top: nameY,
-                        width: 400,
-                        fontSize: fontSize,
-                        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-                        fontWeight: 'bold',
-                        fill: textColor,
-                        textAlign: 'center',
-                        originX: 'center',
-                        originY: 'center',
-                        cornerColor: '#ffffff',
-                        cornerStrokeColor: '#0a84ff',
-                        borderColor: '#0a84ff',
-                        cornerSize: 26,
-                        touchCornerSize: 46,
-                        cornerStyle: 'circle',
-                        transparentCorners: false
-                    });
+                const bgFabImg = new fabric.Image(templateImgEl, {
+                    originX: 'left',
+                    originY: 'top',
+                    objectCaching: false
+                });
+                fabCanvas.setBackgroundImage(bgFabImg, fabCanvas.renderAll.bind(fabCanvas));
 
-                    if (driveIdOrUrl) {
-                        loadImageSafe(driveIdOrUrl).then(htmlImg => {
-                            currentPhotoObj = buildFabricPhoto(htmlImg, photoX, photoY, photoW);
-                            fabCanvas.add(currentPhotoObj);
-                            fabCanvas.sendToBack(currentPhotoObj);
-                            fabCanvas.renderAll();
-                        }).catch(err => {
-                            console.warn(`Photo skipped for ${data.name}:`, err);
-                        });
-                    }
-
-                    fabCanvas.add(textObj);
+                const textObj = new fabric.Textbox(data.name, {
+                    left: nameX,
+                    top: nameY,
+                    width: textBoxW,
+                    fontSize: fontSize,
+                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                    fontWeight: 'bold',
+                    fill: textColor,
+                    textAlign: 'center',
+                    originX: 'center',
+                    originY: 'center',
+                    objectCaching: false,
+                    cornerColor: '#ffffff',
+                    cornerStrokeColor: '#0a84ff',
+                    borderColor: '#0a84ff',
+                    cornerSize: 26,
+                    touchCornerSize: 46,
+                    cornerStyle: 'circle',
+                    transparentCorners: false
                 });
 
-                // Per-member manual photo swap (keeps user's adjusted position & scale)
+                fabCanvas.add(textObj);
+                fabCanvas.renderAll();
+
+                if (driveIdOrUrl) {
+                    loadImageSafe(driveIdOrUrl).then(htmlImg => {
+                        currentPhotoObj = buildFabricPhoto(htmlImg, photoX, photoY, photoW);
+                        fabCanvas.add(currentPhotoObj);
+                        fabCanvas.sendToBack(currentPhotoObj);
+                        fabCanvas.renderAll();
+                    }).catch(err => {
+                        console.warn(`Photo skipped for ${data.name}:`, err);
+                    });
+                }
+
                 replaceBtn.onclick = () => hiddenPhotoInput.click();
 
                 hiddenPhotoInput.onchange = (e) => {
                     const newFile = e.target.files[0];
                     if (!newFile) return;
 
-                    const reader = new FileReader();
-                    reader.onload = (event) => {
-                        const imgEl = new Image();
-                        imgEl.onload = () => {
-                            const targetLeft = currentPhotoObj ? currentPhotoObj.left : photoX;
-                            const targetTop = currentPhotoObj ? currentPhotoObj.top : photoY;
-                            const targetWidth = currentPhotoObj ? currentPhotoObj.getScaledWidth() : photoW;
+                    const objUrl = URL.createObjectURL(newFile);
+                    const imgEl = new Image();
+                    imgEl.onload = async () => {
+                        URL.revokeObjectURL(objUrl);
+                        const { img: lightImg } = await resizeImageElement(imgEl, 680);
 
-                            if (currentPhotoObj) {
-                                fabCanvas.remove(currentPhotoObj);
-                            }
+                        const targetLeft = currentPhotoObj ? currentPhotoObj.left : photoX;
+                        const targetTop = currentPhotoObj ? currentPhotoObj.top : photoY;
+                        const targetWidth = currentPhotoObj ? currentPhotoObj.getScaledWidth() : photoW;
 
-                            currentPhotoObj = buildFabricPhoto(imgEl, targetLeft, targetTop, targetWidth);
-                            fabCanvas.add(currentPhotoObj);
-                            fabCanvas.sendToBack(currentPhotoObj);
-                            fabCanvas.setActiveObject(currentPhotoObj);
-                            fabCanvas.renderAll();
-                        };
-                        imgEl.src = event.target.result;
+                        if (currentPhotoObj) {
+                            fabCanvas.remove(currentPhotoObj);
+                        }
+
+                        currentPhotoObj = buildFabricPhoto(lightImg, targetLeft, targetTop, targetWidth);
+                        fabCanvas.add(currentPhotoObj);
+                        fabCanvas.sendToBack(currentPhotoObj);
+                        fabCanvas.setActiveObject(currentPhotoObj);
+                        fabCanvas.renderAll();
                     };
-                    reader.readAsDataURL(newFile);
+                    imgEl.onerror = () => URL.revokeObjectURL(objUrl);
+                    imgEl.src = objUrl;
                 };
 
-                // High-resolution PNG export
-                saveBtn.onclick = () => {
+                // iOS Share Sheet / Gallery Save + Desktop Download
+                saveBtn.onclick = async () => {
                     fabCanvas.discardActiveObject();
                     fabCanvas.renderAll();
 
-                    const dataURL = fabCanvas.toDataURL({ format: 'png', quality: 1, multiplier: 1 });
                     let filePrefix = "UPCOMING";
                     if (data.daysUntil === 0) filePrefix = "TODAY";
                     if (data.daysUntil === 1) filePrefix = "TOMORROW";
 
                     const fileName = `Birthday_${filePrefix}_${data.name.replace(/\s+/g, '_')}.png`;
 
-                    const link = document.createElement('a');
-                    link.download = fileName;
-                    link.href = dataURL;
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
+                    try {
+                        const blob = await new Promise((resolve) => {
+                            fabCanvas.lowerCanvasEl.toBlob((b) => resolve(b), 'image/png', 1);
+                        });
+
+                        const file = new File([blob], fileName, { type: 'image/png' });
+
+                        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                            await navigator.share({
+                                files: [file],
+                                title: fileName
+                            });
+                            return;
+                        }
+
+                        const blobUrl = URL.createObjectURL(blob);
+                        const link = document.createElement('a');
+                        link.download = fileName;
+                        link.href = blobUrl;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+                    } catch (err) {
+                        if (err && err.name !== 'AbortError') {
+                            const dataURL = fabCanvas.toDataURL({ format: 'png', quality: 1, multiplier: 1 });
+                            const link = document.createElement('a');
+                            link.download = fileName;
+                            link.href = dataURL;
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                        }
+                    }
                 };
+
+                // Yield 50ms between cards so iOS WebKit releases transient GPU memory smoothly
+                await sleep(50);
             }
 
         } catch (err) {
             alert("An error occurred: " + err);
             resultsContainer.innerHTML = '';
+        } finally {
+            genBtn.disabled = false;
         }
     }
 </script>
