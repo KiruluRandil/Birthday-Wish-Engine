@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Wish Engine">
     
-    <!-- SheetJS for Excel/CSV parsing -->
+    <!-- SheetJS for local Excel/CSV override parsing -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <!-- Fabric.js for interactive touch & mouse canvas -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
@@ -56,6 +56,10 @@
             --orb-2: radial-gradient(circle, rgba(191, 90, 242, 0.55) 0%, rgba(191, 90, 242, 0) 70%);
             --orb-3: radial-gradient(circle, rgba(48, 209, 88, 0.40) 0%, rgba(48, 209, 88, 0) 70%);
             --orb-4: radial-gradient(circle, rgba(94, 92, 230, 0.52) 0%, rgba(94, 92, 230, 0) 70%);
+            --art-stage-glow: radial-gradient(circle at 50% 56%, rgba(255, 184, 77, 0.22) 0%, rgba(191, 90, 242, 0.14) 40%, rgba(10, 132, 255, 0) 72%);
+            --string-stroke: rgba(255, 255, 255, 0.38);
+            --stand-fill: rgba(255, 255, 255, 0.16);
+            --stand-stroke: rgba(255, 255, 255, 0.35);
         }
 
         [data-theme="light"] {
@@ -92,6 +96,10 @@
             --orb-2: radial-gradient(circle, rgba(175, 82, 222, 0.52) 0%, rgba(175, 82, 222, 0) 70%);
             --orb-3: radial-gradient(circle, rgba(52, 199, 89, 0.42) 0%, rgba(52, 199, 89, 0) 70%);
             --orb-4: radial-gradient(circle, rgba(255, 149, 0, 0.38) 0%, rgba(255, 149, 0, 0) 70%);
+            --art-stage-glow: radial-gradient(circle at 50% 56%, rgba(255, 179, 64, 0.34) 0%, rgba(175, 82, 222, 0.18) 42%, rgba(56, 152, 255, 0) 74%);
+            --string-stroke: rgba(30, 45, 80, 0.34);
+            --stand-fill: rgba(255, 255, 255, 0.72);
+            --stand-stroke: rgba(255, 255, 255, 0.95);
         }
 
         :root {
@@ -207,46 +215,16 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Top Minimal Glass Controls */
         .top-nav {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 24px;
+            margin-bottom: 14px;
         }
 
-        .brand-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            border-radius: 999px;
-            background: var(--glass-surface);
-            backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-primary);
-            letter-spacing: 0.2px;
-        }
-
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--success);
-            box-shadow: 0 0 10px var(--success);
-            animation: pulseGlow 2.4s ease-in-out infinite;
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.35); opacity: 0.65; }
-        }
-
-        .theme-toggle {
+        .glass-nav-btn {
             position: relative;
             overflow: hidden;
             display: inline-flex;
@@ -265,11 +243,16 @@
             font-weight: 600;
             font-family: inherit;
             cursor: pointer;
-            transition: transform 0.25s var(--bounce), background 0.3s ease;
+            transition: transform 0.25s var(--bounce), background 0.3s ease, border-color 0.3s ease;
         }
 
-        .theme-toggle:hover { transform: translateY(-1px); }
-        .theme-toggle:active { transform: scale(0.94); }
+        .glass-nav-btn:hover { transform: translateY(-1px); }
+        .glass-nav-btn:active { transform: scale(0.94); }
+
+        .glass-nav-btn.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-glow), var(--glass-shadow);
+        }
 
         .theme-icon {
             display: flex;
@@ -278,70 +261,95 @@
             transition: transform 0.5s var(--bounce);
         }
 
-        .theme-toggle:hover .theme-icon { transform: rotate(25deg); }
+        .glass-nav-btn:hover .theme-icon { transform: rotate(25deg); }
 
-        .hero {
-            text-align: center;
-            margin-bottom: 28px;
+        /* Optional Top Sources Drawer */
+        .sources-drawer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.42s var(--spring), margin-bottom 0.42s var(--spring);
+            margin-bottom: 0;
         }
 
-        .hero h1 {
-            margin: 0 0 8px;
-            font-size: clamp(28px, 5vw, 44px);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.12;
+        .sources-drawer.open {
+            grid-template-rows: 1fr;
+            margin-bottom: 20px;
         }
 
-        .hero p {
-            margin: 0;
-            font-size: clamp(14px, 2.5vw, 17px);
-            color: var(--text-secondary);
-            font-weight: 400;
-        }
-
-        .liquid-panel {
-            position: relative;
-            background: var(--glass-surface);
-            backdrop-filter: blur(32px) saturate(200%);
-            -webkit-backdrop-filter: blur(32px) saturate(200%);
-            border: 1px solid var(--glass-border);
-            border-radius: 32px;
-            padding: 26px;
-            box-shadow: var(--glass-shadow);
-            margin-bottom: 24px;
+        .sources-inner {
             overflow: hidden;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .liquid-panel::before,
-        .member-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            pointer-events: none;
-            background: radial-gradient(
-                520px circle at var(--mx, 50%) var(--my, 0%),
-                var(--glass-glint),
-                transparent 60%
-            );
-            opacity: 0.85;
-            transition: opacity 0.3s ease;
+        .sources-card {
+            position: relative;
+            background: var(--glass-surface-elevated);
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border: 1px solid var(--glass-border-strong);
+            border-radius: 28px;
+            padding: 20px;
+            box-shadow: var(--glass-shadow);
         }
+
+        .sources-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .sources-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        .reset-btn {
+            background: var(--glass-tile);
+            border: 1px solid var(--glass-border);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+            font-family: inherit;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s var(--bounce);
+        }
+
+        .reset-btn:hover { background: var(--glass-tile-hover); }
+        .reset-btn:active { transform: scale(0.95); }
 
         .upload-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-            margin-bottom: 18px;
+            gap: 14px;
         }
 
         @media (max-width: 680px) {
             .upload-grid {
                 grid-template-columns: 1fr;
-                gap: 14px;
+                gap: 12px;
             }
+        }
+
+        .source-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
         .drop-tile {
@@ -351,14 +359,14 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 24px 18px;
-            border-radius: 24px;
+            padding: 18px 14px;
+            border-radius: 22px;
             background: var(--glass-tile);
             border: 1.5px dashed var(--glass-border-strong);
             box-shadow: inset 0 1px 1px var(--glass-specular-top);
             cursor: pointer;
             transition: all 0.3s var(--spring);
-            min-height: 136px;
+            min-height: 112px;
         }
 
         .drop-tile:hover {
@@ -385,16 +393,16 @@
         }
 
         .tile-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 16px;
+            width: 38px;
+            height: 38px;
+            border-radius: 13px;
             background: var(--glass-surface-elevated);
             border: 1px solid var(--glass-border-strong);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12), inset 0 1px 1px var(--glass-specular-top);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12), inset 0 1px 1px var(--glass-specular-top);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
             color: var(--accent);
             transition: transform 0.35s var(--bounce);
         }
@@ -403,19 +411,84 @@
         .drop-tile.has-file .tile-icon { color: var(--success); }
 
         .tile-title {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             color: var(--text-primary);
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         .tile-sub {
-            font-size: 13px;
+            font-size: 12px;
             color: var(--text-secondary);
             max-width: 92%;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+        }
+
+        .url-input {
+            width: 100%;
+            height: 42px;
+            padding: 8px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-input);
+            font-size: 16px;
+            font-family: inherit;
+            color: var(--text-primary);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .url-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        /* Minimal Hero Title */
+        .hero {
+            text-align: center;
+            margin: 8px 0 26px;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(28px, 5vw, 44px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
+        }
+
+        /* Main Glass Control Panel */
+        .liquid-panel {
+            position: relative;
+            background: var(--glass-surface);
+            backdrop-filter: blur(32px) saturate(200%);
+            -webkit-backdrop-filter: blur(32px) saturate(200%);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 24px 26px;
+            box-shadow: var(--glass-shadow);
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .liquid-panel::before,
+        .member-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(
+                520px circle at var(--mx, 50%) var(--my, 0%),
+                var(--glass-glint),
+                transparent 60%
+            );
+            opacity: 0.85;
+            transition: opacity 0.3s ease;
         }
 
         .settings-toggle {
@@ -504,7 +577,7 @@
             overflow: hidden;
             width: 100%;
             min-height: 56px;
-            margin-top: 20px;
+            margin-top: 18px;
             padding: 15px 28px;
             border-radius: 999px;
             border: 1px solid rgba(255, 255, 255, 0.42);
@@ -568,14 +641,182 @@
         }
 
         .liquid-btn-primary:active { transform: scale(0.96); }
+        .liquid-btn-primary:disabled { opacity: 0.7; cursor: wait; }
 
+        /* =========================================================
+           ANIMATED START SCREEN BIRTHDAY ARTWORK STAGE
+           ========================================================= */
+        .welcome-art-stage {
+            grid-column: 1 / -1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 0 6px;
+            position: relative;
+            animation: artFadeIn 0.85s var(--spring) forwards;
+        }
+
+        @keyframes artFadeIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .art-stage-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--art-stage-glow);
+            border-radius: 36px;
+            padding: 8px 12px;
+        }
+
+        .birthday-artwork-svg {
+            width: 100%;
+            max-width: 540px;
+            height: auto;
+            overflow: visible;
+            display: block;
+            filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.25));
+        }
+
+        /* GPU-Accelerated SVG Celebration Animations */
+        .svg-balloon-1 {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: floatSwayA 4.6s ease-in-out infinite alternate;
+        }
+
+        .svg-balloon-2 {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: floatSwayB 5.4s ease-in-out infinite alternate;
+        }
+
+        .svg-balloon-3 {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: floatSwayC 4.9s ease-in-out infinite alternate;
+        }
+
+        .svg-balloon-4 {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: floatSwayD 5.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatSwayA {
+            0%   { transform: translate3d(0, 4px, 0) rotate(-3deg); }
+            100% { transform: translate3d(0, -14px, 0) rotate(4deg); }
+        }
+
+        @keyframes floatSwayB {
+            0%   { transform: translate3d(0, -6px, 0) rotate(3deg); }
+            100% { transform: translate3d(0, 10px, 0) rotate(-4deg); }
+        }
+
+        @keyframes floatSwayC {
+            0%   { transform: translate3d(0, 6px, 0) rotate(3.5deg); }
+            100% { transform: translate3d(0, -13px, 0) rotate(-3.5deg); }
+        }
+
+        @keyframes floatSwayD {
+            0%   { transform: translate3d(0, -8px, 0) rotate(-2.5deg); }
+            100% { transform: translate3d(0, 9px, 0) rotate(3.5deg); }
+        }
+
+        .svg-cake-group {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: cakeHover 4.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes cakeHover {
+            0%   { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(0, -5px, 0); }
+        }
+
+        .svg-candle-flame {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: flameDance 1.3s ease-in-out infinite alternate;
+        }
+
+        .svg-candle-halo {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: haloPulse 1.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes flameDance {
+            0%   { transform: scale(0.94, 1.04) rotate(-3deg); }
+            50%  { transform: scale(1.05, 0.96) rotate(2deg); }
+            100% { transform: scale(0.96, 1.07) rotate(-1.5deg); }
+        }
+
+        @keyframes haloPulse {
+            0%   { opacity: 0.45; transform: scale(0.88); }
+            100% { opacity: 0.92; transform: scale(1.18); }
+        }
+
+        .svg-star-1 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: starTwinkle 2.4s ease-in-out infinite alternate;
+        }
+
+        .svg-star-2 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: starTwinkle 3.1s ease-in-out 0.7s infinite alternate;
+        }
+
+        .svg-star-3 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: starTwinkle 2.7s ease-in-out 1.3s infinite alternate;
+        }
+
+        @keyframes starTwinkle {
+            0%   { opacity: 0.35; transform: scale(0.72) rotate(-12deg); }
+            100% { opacity: 1; transform: scale(1.15) rotate(14deg); }
+        }
+
+        .svg-confetti-a {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: confettiBobA 3.8s ease-in-out infinite alternate;
+        }
+
+        .svg-confetti-b {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: confettiBobB 4.4s ease-in-out infinite alternate;
+        }
+
+        @keyframes confettiBobA {
+            0%   { transform: translate3d(0, -6px, 0) rotate(-10deg); }
+            100% { transform: translate3d(4px, 8px, 0) rotate(16deg); }
+        }
+
+        @keyframes confettiBobB {
+            0%   { transform: translate3d(0, 7px, 0) rotate(12deg); }
+            100% { transform: translate3d(-4px, -7px, 0) rotate(-14deg); }
+        }
+
+        /* Results Grid */
         #results {
-            margin-top: 28px;
+            margin-top: 12px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
             gap: 24px;
             justify-items: center;
             width: 100%;
+            flex: 1;
+            align-items: center;
         }
 
         @media (max-width: 440px) {
@@ -785,7 +1026,7 @@
 
         .site-footer {
             margin-top: auto;
-            padding-top: 44px;
+            padding-top: 28px;
             text-align: center;
         }
 
@@ -817,11 +1058,12 @@
         }
 
         @media (max-width: 520px) {
-            .app-shell { padding: calc(12px + env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom)); }
-            .top-nav { margin-bottom: 18px; }
-            .brand-pill { padding: 7px 12px; font-size: 12px; }
-            .theme-toggle { padding: 7px 13px; font-size: 12.5px; }
-            .liquid-panel { padding: 18px 14px; border-radius: 26px; }
+            .app-shell { padding: calc(12px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom)); }
+            .top-nav { margin-bottom: 10px; }
+            .glass-nav-btn { padding: 7px 13px; font-size: 12.5px; }
+            .hero { margin: 4px 0 18px; }
+            .liquid-panel { padding: 18px 14px; border-radius: 26px; margin-bottom: 8px; }
+            .birthday-artwork-svg { max-width: 350px; }
             .member-card { padding: 16px 12px 18px; border-radius: 26px; }
             .card-actions { gap: 8px; }
             .liquid-pill-btn { font-size: 13.5px; padding: 10px 10px; }
@@ -838,13 +1080,14 @@
 </div>
 
 <div class="app-shell">
+    <!-- Top Minimal Glass Bar -->
     <nav class="top-nav">
-        <div class="brand-pill">
-            <span class="pulse-dot"></span>
-            <span>7-Day Smart Studio</span>
-        </div>
+        <button type="button" class="glass-nav-btn" id="sourcesToggle" onclick="toggleSources()" aria-label="Optional template and sheet settings">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            <span id="sourcesBtnLabel">Custom Sources</span>
+        </button>
 
-        <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+        <button type="button" class="glass-nav-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle color theme">
             <span class="theme-icon" id="themeIcon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
             </span>
@@ -852,32 +1095,54 @@
         </button>
     </nav>
 
+    <!-- Optional Hidden Top Drawer for Template & Sheet Overrides -->
+    <div class="sources-drawer" id="sourcesDrawer">
+        <div class="sources-inner">
+            <div class="sources-card">
+                <div class="sources-header">
+                    <div class="sources-badge">
+                        <span class="status-dot"></span>
+                        <span id="sourceStatusText">Default OneDrive Template & Google Sheet Active</span>
+                    </div>
+                    <button type="button" class="reset-btn" onclick="resetDefaultSources()">Reset Defaults</button>
+                </div>
+
+                <div class="upload-grid">
+                    <!-- Optional Template Override -->
+                    <div class="source-column">
+                        <div class="drop-tile" id="templateTile">
+                            <input type="file" id="templateUpload" accept="image/*">
+                            <div class="tile-icon">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                            </div>
+                            <div class="tile-title">Template Override (Optional)</div>
+                            <div class="tile-sub" id="templateLabel">Default: OneDrive Template</div>
+                        </div>
+                        <input type="url" class="url-input" id="templateUrlInput" placeholder="OneDrive / Image URL">
+                    </div>
+
+                    <!-- Optional Excel / Google Sheet Override -->
+                    <div class="source-column">
+                        <div class="drop-tile" id="excelTile">
+                            <input type="file" id="excelUpload" accept=".xlsx, .xls, .csv">
+                            <div class="tile-icon">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                            </div>
+                            <div class="tile-title">Sheet Override (Optional)</div>
+                            <div class="tile-sub" id="excelLabel">Default: Google Sheets Live</div>
+                        </div>
+                        <input type="url" class="url-input" id="sheetUrlInput" placeholder="Google Sheets URL">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <header class="hero">
         <h1>Birthday Wish Engine</h1>
-        <p>Refractive touch studio • Drag, resize & swap photos seamlessly</p>
     </header>
 
     <section class="liquid-panel" id="mainPanel">
-        <div class="upload-grid">
-            <div class="drop-tile" id="templateTile">
-                <input type="file" id="templateUpload" accept="image/*">
-                <div class="tile-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                </div>
-                <div class="tile-title">1. Universal Template</div>
-                <div class="tile-sub" id="templateLabel">Tap to select JPEG or PNG</div>
-            </div>
-
-            <div class="drop-tile" id="excelTile">
-                <input type="file" id="excelUpload" accept=".xlsx, .xls, .csv">
-                <div class="tile-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                </div>
-                <div class="tile-title">2. Member Data Sheet</div>
-                <div class="tile-sub" id="excelLabel">Tap to select .xlsx or .csv</div>
-            </div>
-        </div>
-
         <button type="button" class="settings-toggle" id="settingsToggle" onclick="toggleSettings()">
             <span>Default Positions & Text Style</span>
             <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -924,7 +1189,163 @@
         </button>
     </section>
 
-    <main id="results"></main>
+    <!-- Initial Start Screen Animated Birthday Artwork -->
+    <main id="results">
+        <div class="welcome-art-stage" id="welcomeArtStage" aria-hidden="true">
+            <div class="art-stage-wrapper">
+                <svg class="birthday-artwork-svg" viewBox="0 0 540 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Glossy Balloon Gradients -->
+                        <radialGradient id="balBlue" cx="35%" cy="28%" r="70%">
+                            <stop offset="0%" stop-color="#70d7ff"/>
+                            <stop offset="45%" stop-color="#0a84ff"/>
+                            <stop offset="100%" stop-color="#3634a3"/>
+                        </radialGradient>
+                        <radialGradient id="balPurple" cx="35%" cy="28%" r="70%">
+                            <stop offset="0%" stop-color="#f2a7ff"/>
+                            <stop offset="48%" stop-color="#bf5af2"/>
+                            <stop offset="100%" stop-color="#5e2a84"/>
+                        </radialGradient>
+                        <radialGradient id="balCoral" cx="35%" cy="28%" r="70%">
+                            <stop offset="0%" stop-color="#ff9ea8"/>
+                            <stop offset="48%" stop-color="#ff375f"/>
+                            <stop offset="100%" stop-color="#8e1532"/>
+                        </radialGradient>
+                        <radialGradient id="balGold" cx="35%" cy="28%" r="70%">
+                            <stop offset="0%" stop-color="#ffe785"/>
+                            <stop offset="50%" stop-color="#ff9f0a"/>
+                            <stop offset="100%" stop-color="#9e5300"/>
+                        </radialGradient>
+
+                        <!-- Cake & Frosting Gradients -->
+                        <linearGradient id="cakeLower" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#645cff"/>
+                            <stop offset="50%" stop-color="#4845d2"/>
+                            <stop offset="100%" stop-color="#2c2a8a"/>
+                        </linearGradient>
+                        <linearGradient id="cakeUpper" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff6b9d"/>
+                            <stop offset="55%" stop-color="#d93870"/>
+                            <stop offset="100%" stop-color="#8f1d47"/>
+                        </linearGradient>
+                        <linearGradient id="frostingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#dce8ff"/>
+                        </linearGradient>
+                        <linearGradient id="candleBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ffd60a"/>
+                            <stop offset="50%" stop-color="#fff3b0"/>
+                            <stop offset="100%" stop-color="#ff9f0a"/>
+                        </linearGradient>
+                        <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffd60a" stop-opacity="0.9"/>
+                            <stop offset="55%" stop-color="#ff9f0a" stop-opacity="0.35"/>
+                            <stop offset="100%" stop-color="#ff9f0a" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="flameCore" x1="50%" y1="0%" x2="50%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="45%" stop-color="#ffe66d"/>
+                            <stop offset="100%" stop-color="#ff6b00"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Ambient Orbit Rings -->
+                    <ellipse cx="270" cy="196" rx="185" ry="34" stroke="var(--string-stroke)" stroke-width="1" stroke-dasharray="5 7" opacity="0.65"/>
+                    <ellipse cx="270" cy="196" rx="135" ry="22" stroke="var(--string-stroke)" stroke-width="1" opacity="0.45"/>
+
+                    <!-- Left Back Balloon (Purple) -->
+                    <g class="svg-balloon-2">
+                        <path d="M134 128 C126 155, 146 176, 138 205" stroke="var(--string-stroke)" stroke-width="1.6" stroke-linecap="round"/>
+                        <ellipse cx="134" cy="86" rx="31" ry="38" fill="url(#balPurple)"/>
+                        <polygon points="134,124 129,130 139,130" fill="#bf5af2"/>
+                        <path d="M118 67 C121 58, 129 54, 135 55" stroke="rgba(255,255,255,0.65)" stroke-width="3.2" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Left Front Balloon (Blue) -->
+                    <g class="svg-balloon-1">
+                        <path d="M88 152 C98 180, 78 202, 92 232" stroke="var(--string-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+                        <ellipse cx="88" cy="105" rx="36" ry="44" fill="url(#balBlue)"/>
+                        <polygon points="88,149 82,156 94,156" fill="#0a84ff"/>
+                        <path d="M69 83 C73 72, 82 67, 90 68" stroke="rgba(255,255,255,0.72)" stroke-width="3.6" stroke-linecap="round"/>
+                        <circle cx="67" cy="95" r="2.2" fill="rgba(255,255,255,0.7)"/>
+                    </g>
+
+                    <!-- Right Back Balloon (Gold) -->
+                    <g class="svg-balloon-4">
+                        <path d="M406 128 C414 155, 394 176, 402 205" stroke="var(--string-stroke)" stroke-width="1.6" stroke-linecap="round"/>
+                        <ellipse cx="406" cy="86" rx="31" ry="38" fill="url(#balGold)"/>
+                        <polygon points="406,124 401,130 411,130" fill="#ff9f0a"/>
+                        <path d="M390 67 C393 58, 401 54, 407 55" stroke="rgba(255,255,255,0.68)" stroke-width="3.2" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Right Front Balloon (Coral-Rose) -->
+                    <g class="svg-balloon-3">
+                        <path d="M452 152 C442 180, 462 202, 448 232" stroke="var(--string-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+                        <ellipse cx="452" cy="105" rx="36" ry="44" fill="url(#balCoral)"/>
+                        <polygon points="452,149 446,156 458,156" fill="#ff375f"/>
+                        <path d="M433 83 C437 72, 446 67, 454 68" stroke="rgba(255,255,255,0.72)" stroke-width="3.6" stroke-linecap="round"/>
+                        <circle cx="431" cy="95" r="2.2" fill="rgba(255,255,255,0.7)"/>
+                    </g>
+
+                    <!-- Centerpiece Liquid Glass Cake Pedestal & Two-Tier Cake -->
+                    <g class="svg-cake-group">
+                        <!-- Glass Cake Stand -->
+                        <ellipse cx="270" cy="236" rx="54" ry="10" fill="var(--stand-fill)" stroke="var(--stand-stroke)" stroke-width="1.2"/>
+                        <path d="M258 206 L282 206 L288 234 L252 234 Z" fill="var(--stand-fill)" stroke="var(--stand-stroke)" stroke-width="1.2"/>
+                        <rect x="182" y="196" width="176" height="12" rx="6" fill="var(--stand-fill)" stroke="var(--stand-stroke)" stroke-width="1.4"/>
+
+                        <!-- Bottom Cake Tier -->
+                        <rect x="200" y="146" width="140" height="50" rx="14" fill="url(#cakeLower)" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+                        <!-- Bottom Tier Frosting Drips -->
+                        <path d="M200 156 C200 148, 206 146, 214 146 L326 146 C334 146, 340 148, 340 156 L340 164 C340 170, 331 170, 331 163 C331 158, 323 158, 323 166 C323 173, 313 173, 313 164 C313 158, 304 158, 304 168 C304 176, 293 176, 293 165 C293 158, 283 158, 283 166 C283 173, 273 173, 273 164 C273 158, 263 158, 263 168 C263 175, 252 175, 252 164 C252 158, 242 158, 242 166 C242 172, 232 172, 232 163 C232 158, 222 158, 222 167 C222 174, 211 174, 211 163 C211 158, 200 159, 200 165 Z" fill="url(#frostingGrad)"/>
+                        <!-- Decorative Gold Pearls on Bottom Tier -->
+                        <circle cx="220" cy="184" r="3.2" fill="#ffd60a"/>
+                        <circle cx="245" cy="184" r="3.2" fill="#64d2ff"/>
+                        <circle cx="270" cy="184" r="3.2" fill="#ffd60a"/>
+                        <circle cx="295" cy="184" r="3.2" fill="#64d2ff"/>
+                        <circle cx="320" cy="184" r="3.2" fill="#ffd60a"/>
+
+                        <!-- Top Cake Tier -->
+                        <rect x="224" y="102" width="92" height="44" rx="12" fill="url(#cakeUpper)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+                        <!-- Top Tier Frosting Drips -->
+                        <path d="M224 111 C224 104, 229 102, 236 102 L304 102 C311 102, 316 104, 316 111 L316 117 C316 122, 308 122, 308 116 C308 112, 301 112, 301 119 C301 125, 292 125, 292 117 C292 112, 284 112, 284 121 C284 127, 275 127, 275 118 C275 112, 266 112, 266 120 C266 126, 257 126, 257 117 C257 112, 248 112, 248 119 C248 124, 240 124, 240 116 C240 112, 232 112, 232 119 C232 124, 224 123, 224 117 Z" fill="url(#frostingGrad)"/>
+                        <!-- Sprinkles on Top Tier -->
+                        <rect x="241" y="132" width="7" height="3" rx="1.5" transform="rotate(-18 241 132)" fill="#ffd60a"/>
+                        <rect x="267" y="134" width="7" height="3" rx="1.5" transform="rotate(14 267 134)" fill="#70d7ff"/>
+                        <rect x="292" y="131" width="7" height="3" rx="1.5" transform="rotate(-22 292 131)" fill="#30d158"/>
+
+                        <!-- Celebration Candle -->
+                        <rect x="265" y="68" width="10" height="34" rx="4" fill="url(#candleBody)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                        <path d="M265 77 L275 73 M265 86 L275 82 M265 95 L275 91" stroke="#ff6b00" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+                        <line x1="270" y1="68" x2="270" y2="62" stroke="#3a2a1d" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- Animated Flame & Halo -->
+                        <circle class="svg-candle-halo" cx="270" cy="49" r="24" fill="url(#flameGlow)"/>
+                        <path class="svg-candle-flame" d="M270 33 C276 42, 279 49, 276 56 C274 60, 266 60, 264 56 C261 49, 264 42, 270 33 Z" fill="url(#flameCore)"/>
+                    </g>
+
+                    <!-- Twinkling 4-Point Sparkle Stars -->
+                    <path class="svg-star-1" d="M188 54 L191 63 L200 66 L191 69 L188 78 L185 69 L176 66 L185 63 Z" fill="#ffd60a"/>
+                    <path class="svg-star-2" d="M352 48 L355 58 L365 61 L355 64 L352 74 L349 64 L339 61 L349 58 Z" fill="#64d2ff"/>
+                    <path class="svg-star-3" d="M270 12 L272 19 L279 21 L272 23 L270 30 L268 23 L261 21 L268 19 Z" fill="#ff6b9d"/>
+                    <path class="svg-star-2" d="M164 148 L166 154 L172 156 L166 158 L164 164 L162 158 L156 156 L162 154 Z" fill="#30d158"/>
+                    <path class="svg-star-1" d="M378 144 L380 150 L386 152 L380 154 L378 160 L376 154 L370 152 L376 150 Z" fill="#bf5af2"/>
+
+                    <!-- Floating Festive Confetti & Ribbons -->
+                    <g class="svg-confetti-a">
+                        <rect x="208" y="84" width="11" height="5" rx="2.5" transform="rotate(-28 208 84)" fill="#30d158"/>
+                        <circle cx="176" cy="108" r="3.5" fill="#ffd60a"/>
+                        <path d="M148 34 Q156 26 164 34 T180 34" stroke="#64d2ff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    </g>
+                    <g class="svg-confetti-b">
+                        <rect x="322" y="80" width="11" height="5" rx="2.5" transform="rotate(26 322 80)" fill="#ff375f"/>
+                        <circle cx="364" cy="106" r="3.5" fill="#0a84ff"/>
+                        <path d="M362 32 Q370 24 378 32 T394 32" stroke="#ffd60a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </main>
 
     <footer class="site-footer">
         <div class="footer-pill">Made with ❤️ By Kirulu Randil</div>
@@ -933,8 +1354,16 @@
 
 <script>
     // =========================================================
+    // DEFAULT LIVE SOURCES (GOOGLE SHEETS & ONEDRIVE TEMPLATE)
+    // =========================================================
+    const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1ZNncWSjFcPvj2XISee9TMIgxKHAQjb1Q--O1iy6HQno/edit?usp=sharing";
+    const DEFAULT_TEMPLATE_URL = "https://1drv.ms/i/c/07e5531d69653ba1/IQSDaI5QFnheSZ0Bej4cf1OWATW3FAH8O89Y8nX-f9coXJw";
+
+    document.getElementById('sheetUrlInput').value = DEFAULT_SHEET_URL;
+    document.getElementById('templateUrlInput').value = DEFAULT_TEMPLATE_URL;
+
+    // =========================================================
     // IOS WEBKIT MEMORY PROTECTION FOR FABRIC.JS
-    // Prevents 9x Retina buffer bloat & duplicate cache canvases
     // =========================================================
     if (window.fabric) {
         fabric.Object.prototype.objectCaching = false;
@@ -985,6 +1414,46 @@
     }
     attachGlassSpecular(document.getElementById('mainPanel'));
 
+    // =========================================================
+    // OPTIONAL SOURCES & SETTINGS DRAWER CONTROLS
+    // =========================================================
+    function toggleSources() {
+        document.getElementById('sourcesToggle').classList.toggle('active');
+        document.getElementById('sourcesDrawer').classList.toggle('open');
+    }
+
+    function toggleSettings() {
+        document.getElementById('settingsToggle').classList.toggle('open');
+        document.getElementById('settingsDrawer').classList.toggle('open');
+    }
+
+    function updateSourceStatus() {
+        const tplFile = document.getElementById('templateUpload').files[0];
+        const xlsFile = document.getElementById('excelUpload').files[0];
+        const statusEl = document.getElementById('sourceStatusText');
+        const btnLabel = document.getElementById('sourcesBtnLabel');
+
+        if (tplFile || xlsFile) {
+            statusEl.textContent = "Custom Local File Override Active";
+            btnLabel.textContent = "Custom Active";
+        } else {
+            statusEl.textContent = "Default OneDrive Template & Google Sheet Active";
+            btnLabel.textContent = "Custom Sources";
+        }
+    }
+
+    function resetDefaultSources() {
+        document.getElementById('templateUpload').value = '';
+        document.getElementById('excelUpload').value = '';
+        document.getElementById('templateTile').classList.remove('has-file');
+        document.getElementById('excelTile').classList.remove('has-file');
+        document.getElementById('templateLabel').textContent = 'Default: OneDrive Template';
+        document.getElementById('excelLabel').textContent = 'Default: Google Sheets Live';
+        document.getElementById('templateUrlInput').value = DEFAULT_TEMPLATE_URL;
+        document.getElementById('sheetUrlInput').value = DEFAULT_SHEET_URL;
+        updateSourceStatus();
+    }
+
     document.getElementById('templateUpload').addEventListener('change', function(e) {
         const file = e.target.files[0];
         const tile = document.getElementById('templateTile');
@@ -994,8 +1463,9 @@
             label.textContent = file.name;
         } else {
             tile.classList.remove('has-file');
-            label.textContent = 'Tap to select JPEG or PNG';
+            label.textContent = 'Default: OneDrive Template';
         }
+        updateSourceStatus();
     });
 
     document.getElementById('excelUpload').addEventListener('change', function(e) {
@@ -1007,28 +1477,174 @@
             label.textContent = file.name;
         } else {
             tile.classList.remove('has-file');
-            label.textContent = 'Tap to select .xlsx or .csv';
+            label.textContent = 'Default: Google Sheets Live';
         }
+        updateSourceStatus();
     });
 
-    function toggleSettings() {
-        document.getElementById('settingsToggle').classList.toggle('open');
-        document.getElementById('settingsDrawer').classList.toggle('open');
+    // =========================================================
+    // GOOGLE SHEETS (CORS-FREE JSONP GVIZ) & LOCAL EXCEL LOADER
+    // =========================================================
+    function extractGoogleSheetInfo(url) {
+        if (!url) return { sheetId: null, gid: null };
+        const str = String(url);
+        const idMatch = str.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+        const gidMatch = str.match(/[#&?]gid=([0-9]+)/);
+        return {
+            sheetId: idMatch ? idMatch[1] : null,
+            gid: gidMatch ? gidMatch[1] : null
+        };
     }
 
-    function getDriveIdOrUrl(url) {
-        if (!url) return null;
-        const cleanUrl = String(url).trim();
-        if (cleanUrl.includes("drive.google.com/open?id=")) {
-            return cleanUrl.split("id=")[1].split("&")[0];
-        } else if (cleanUrl.includes("drive.google.com/file/d/")) {
-            return cleanUrl.split("/d/")[1].split("/")[0];
+    function parseWorkbookBuffer(arrayBuffer) {
+        const data = new Uint8Array(arrayBuffer);
+        const workbook = XLSX.read(data, { type: 'array' });
+        let combinedData = [];
+        workbook.SheetNames.forEach(sheetName => {
+            const worksheet = workbook.Sheets[sheetName];
+            const json = XLSX.utils.sheet_to_json(worksheet, { defval: "", raw: false });
+            if (json.length > 0) combinedData = combinedData.concat(json);
+        });
+        return combinedData;
+    }
+
+    function formatGvizCell(cell) {
+        if (!cell) return "";
+        if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== "") {
+            return String(cell.f).trim();
         }
-        return cleanUrl;
+        if (cell.v === undefined || cell.v === null) return "";
+        const val = String(cell.v).trim();
+        const dateMatch = val.match(/^Date\((\d+),(\d+),(\d+)/);
+        if (dateMatch) {
+            const m = parseInt(dateMatch[2], 10) + 1;
+            const d = parseInt(dateMatch[3], 10);
+            const y = parseInt(dateMatch[1], 10);
+            return `${m}/${d}/${y}`;
+        }
+        return val;
+    }
+
+    function fetchGoogleSheetJsonp(sheetId, gid) {
+        return new Promise((resolve, reject) => {
+            const cbName = `__gvizCb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+            const script = document.createElement('script');
+            let settled = false;
+
+            const cleanup = () => {
+                if (script.parentNode) script.parentNode.removeChild(script);
+                try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+            };
+
+            const timer = setTimeout(() => {
+                if (settled) return;
+                settled = true;
+                cleanup();
+                reject(new Error("Google Sheets connection timed out."));
+            }, 14000);
+
+            window[cbName] = function(response) {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                cleanup();
+
+                if (!response || response.status === 'error' || !response.table) {
+                    return reject(new Error("Google Sheet could not be read. Verify link sharing is 'Anyone with the link'."));
+                }
+
+                const cols = (response.table.cols || []).map((c, idx) => (c.label || c.id || `Col_${idx}`).trim());
+                const rows = response.table.rows || [];
+                const parsedRows = [];
+
+                for (let r = 0; r < rows.length; r++) {
+                    const cells = rows[r].c || [];
+                    const rowObj = {};
+                    for (let c = 0; c < cols.length; c++) {
+                        rowObj[cols[c]] = formatGvizCell(cells[c]);
+                    }
+                    parsedRows.push(rowObj);
+                }
+
+                resolve(parsedRows);
+            };
+
+            script.onerror = function() {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                cleanup();
+                reject(new Error("Unable to reach Google Sheets. Check your internet connection."));
+            };
+
+            let endpoint = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json;responseHandler:${cbName}`;
+            if (gid) endpoint += `&gid=${gid}`;
+            script.src = endpoint;
+            document.head.appendChild(script);
+        });
+    }
+
+    async function loadSpreadsheetData() {
+        const localExcelFile = document.getElementById('excelUpload').files[0];
+        if (localExcelFile) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        resolve(parseWorkbookBuffer(e.target.result));
+                    } catch (err) { reject(err); }
+                };
+                reader.onerror = () => reject(new Error("Could not read local spreadsheet."));
+                reader.readAsArrayBuffer(localExcelFile);
+            });
+        }
+
+        const sheetUrl = document.getElementById('sheetUrlInput').value.trim() || DEFAULT_SHEET_URL;
+        const { sheetId, gid } = extractGoogleSheetInfo(sheetUrl);
+
+        if (!sheetId) {
+            throw new Error("Invalid Google Sheets URL.");
+        }
+
+        return await fetchGoogleSheetJsonp(sheetId, gid);
+    }
+
+    function extractRowFields(row) {
+        const keys = Object.keys(row);
+        let name = row['Full Name'] || row['Full name'] || row['Name'] || "";
+        let bday = row['Birthday'] || row['birthday'] || row['Date of Birth'] || "";
+        let sortDate = row['Sort Date'] || row['sort date'] || "";
+        let photo = row['Photo'] || row['photo'] || "";
+
+        for (let i = 0; i < keys.length; i++) {
+            const k = keys[i];
+            const kl = k.toLowerCase();
+            const val = String(row[k] || "").trim();
+            if (!val) continue;
+
+            if (!name && kl.includes('name') && !kl.includes('user') && !kl.includes('file')) {
+                name = val;
+            }
+            if (!bday && (kl.includes('birth') || kl.includes('dob'))) {
+                bday = val;
+            }
+            if (!sortDate && kl.includes('sort date')) {
+                sortDate = val;
+            }
+            if (!photo && (kl.includes('photo') || kl.includes('image') || kl.includes('picture') || val.includes('drive.google.com'))) {
+                photo = val;
+            }
+        }
+
+        return {
+            name: String(name).trim(),
+            bdayString: String(bday || sortDate).trim(),
+            photo: String(photo).trim()
+        };
     }
 
     // =========================================================
-    // MEMORY-SAFE IMAGE DOWNSCALING FOR MOBILE SAFARI
+    // MEMORY-SAFE IMAGE & ONEDRIVE TEMPLATE LOADER
     // =========================================================
     function resizeImageElement(imgEl, maxDimension) {
         return new Promise((resolve) => {
@@ -1052,7 +1668,6 @@
 
             const scaledImg = new Image();
             scaledImg.onload = () => {
-                // Zero out temp canvas immediately so iOS WebKit frees backing store
                 tempCanvas.width = 0;
                 tempCanvas.height = 0;
                 resolve({ img: scaledImg, scale });
@@ -1066,24 +1681,81 @@
         });
     }
 
-    function loadTemplateSafely(file) {
+    function buildOneDriveUrls(rawUrl) {
+        const clean = String(rawUrl).trim();
+        const urls = [];
+
+        if (clean.includes("1drv.ms") || clean.includes("onedrive.live.com")) {
+            try {
+                const b64 = btoa(clean).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+                const graphDirect = `https://api.onedrive.com/v1.0/shares/u!${b64}/root/content`;
+                urls.push(`https://wsrv.nl/?url=${encodeURIComponent(graphDirect)}&output=png`);
+                urls.push(graphDirect);
+            } catch (e) {}
+        }
+
+        urls.push(
+            `https://wsrv.nl/?url=${encodeURIComponent(clean)}&output=png`,
+            `https://api.allorigins.win/raw?url=${encodeURIComponent(clean)}`,
+            `https://corsproxy.io/?${encodeURIComponent(clean)}`,
+            clean
+        );
+        return urls;
+    }
+
+    function loadTemplateSafely() {
+        const localTplFile = document.getElementById('templateUpload').files[0];
+        const isMobile = window.innerWidth <= 768;
+        const maxTemplateDim = isMobile ? 1440 : 2048;
+
+        if (localTplFile) {
+            return new Promise((resolve, reject) => {
+                const objUrl = URL.createObjectURL(localTplFile);
+                const rawImg = new Image();
+                rawImg.onload = async () => {
+                    URL.revokeObjectURL(objUrl);
+                    const result = await resizeImageElement(rawImg, maxTemplateDim);
+                    resolve(result);
+                };
+                rawImg.onerror = () => {
+                    URL.revokeObjectURL(objUrl);
+                    reject(new Error("Could not read local template image."));
+                };
+                rawImg.src = objUrl;
+            });
+        }
+
+        const tplUrl = document.getElementById('templateUrlInput').value.trim() || DEFAULT_TEMPLATE_URL;
+        const urlsToTry = buildOneDriveUrls(tplUrl);
+
         return new Promise((resolve, reject) => {
-            const objUrl = URL.createObjectURL(file);
-            const rawImg = new Image();
-            rawImg.onload = async () => {
-                URL.revokeObjectURL(objUrl);
-                // Cap at 1440px on mobile (2048px on desktop) & scale coordinates proportionally
-                const isMobile = window.innerWidth <= 768;
-                const maxTemplateDim = isMobile ? 1440 : 2048;
-                const result = await resizeImageElement(rawImg, maxTemplateDim);
-                resolve(result);
-            };
-            rawImg.onerror = () => {
-                URL.revokeObjectURL(objUrl);
-                reject(new Error("Could not read template image."));
-            };
-            rawImg.src = objUrl;
+            let idx = 0;
+            function tryNext() {
+                if (idx >= urlsToTry.length) {
+                    return reject(new Error("Could not load OneDrive template image."));
+                }
+                const img = new Image();
+                img.crossOrigin = "Anonymous";
+                img.onload = async () => {
+                    const result = await resizeImageElement(img, maxTemplateDim);
+                    resolve(result);
+                };
+                img.onerror = () => { idx++; tryNext(); };
+                img.src = urlsToTry[idx];
+            }
+            tryNext();
         });
+    }
+
+    function getDriveIdOrUrl(url) {
+        if (!url) return null;
+        const cleanUrl = String(url).trim();
+        if (cleanUrl.includes("drive.google.com/open?id=")) {
+            return cleanUrl.split("id=")[1].split("&")[0];
+        } else if (cleanUrl.includes("drive.google.com/file/d/")) {
+            return cleanUrl.split("/d/")[1].split("/")[0];
+        }
+        return cleanUrl;
     }
 
     function loadImageSafe(source) {
@@ -1116,7 +1788,6 @@
                     img.crossOrigin = "Anonymous";
                 }
                 img.onload = async () => {
-                    // Downscale member portraits to max 680px so 12MP camera photos never crash iOS
                     const { img: lightImg } = await resizeImageElement(img, 680);
                     resolve(lightImg);
                 };
@@ -1127,6 +1798,9 @@
         });
     }
 
+    // =========================================================
+    // 7-DAY CHRONOLOGICAL DATE ENGINE
+    // =========================================================
     function extractMonthAndDay(dateStr) {
         if (!dateStr) return null;
         let str = String(dateStr).trim();
@@ -1206,16 +1880,11 @@
 
     const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
+    // =========================================================
+    // MAIN GENERATION WORKFLOW
+    // =========================================================
     async function generateWishes() {
-        const templateInput = document.getElementById('templateUpload');
-        const excelInput = document.getElementById('excelUpload');
         const genBtn = document.getElementById('generateBtn');
-        
-        if (!templateInput.files[0] || !excelInput.files[0]) {
-            alert("Please choose both your Universal Template and Member Data Sheet first.");
-            return;
-        }
-
         genBtn.disabled = true;
         const resultsContainer = document.getElementById('results');
         disposeActiveCanvases();
@@ -1223,37 +1892,21 @@
         resultsContainer.innerHTML = `
             <div class="status-card">
                 <div class="spinner"></div>
-                <div>Scanning birthdays & preparing studio...</div>
+                <div>Syncing Google Sheet & OneDrive template...</div>
             </div>
         `;
 
         try {
-            const excelData = await new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    try {
-                        const data = new Uint8Array(e.target.result);
-                        const workbook = XLSX.read(data, { type: 'array' });
-                        let combinedData = [];
-                        workbook.SheetNames.forEach(sheetName => {
-                            const worksheet = workbook.Sheets[sheetName];
-                            const json = XLSX.utils.sheet_to_json(worksheet, { defval: "", raw: false });
-                            if (json.length > 0) combinedData = combinedData.concat(json);
-                        });
-                        resolve(combinedData);
-                    } catch (err) { reject(err); }
-                };
-                reader.readAsArrayBuffer(excelInput.files[0]);
-            });
+            const [excelData, templateBundle] = await Promise.all([
+                loadSpreadsheetData(),
+                loadTemplateSafely()
+            ]);
 
             let upcomingBirthdays = [];
 
             for (let i = 0; i < excelData.length; i++) {
-                const row = excelData[i];
-                const name = row['Full Name'] || row['Full name'] || row['Name'] || "";
-                const bdayString = row['Birthday'] || row['birthday'] || "";
-                
-                if (!name.trim() || !bdayString.trim()) continue;
+                const { name, bdayString, photo } = extractRowFields(excelData[i]);
+                if (!name || !bdayString) continue;
 
                 const bdayParsed = extractMonthAndDay(bdayString);
                 if (!bdayParsed) continue;
@@ -1262,10 +1915,10 @@
 
                 if (daysUntil >= 0 && daysUntil <= 6) {
                     upcomingBirthdays.push({
-                        ...row,
-                        name: name.trim(),
-                        bdayString: bdayString.trim(),
-                        daysUntil: daysUntil
+                        name,
+                        bdayString,
+                        photo,
+                        daysUntil
                     });
                 }
             }
@@ -1283,12 +1936,9 @@
                 return;
             }
 
-            // Load & memory-optimize template once for all cards
-            const { img: templateImgEl, scale: coordScale } = await loadTemplateSafely(templateInput.files[0]);
-
+            const { img: templateImgEl, scale: coordScale } = templateBundle;
             resultsContainer.innerHTML = '';
 
-            // Scale default coordinates proportionally if an ultra-high-res template was normalized
             const nameX = Math.round(parseInt(document.getElementById('nameX').value, 10) * coordScale);
             const nameY = Math.round(parseInt(document.getElementById('nameY').value, 10) * coordScale);
             const fontSize = Math.round(parseInt(document.getElementById('fontSize').value, 10) * coordScale);
@@ -1300,7 +1950,7 @@
 
             for (let i = 0; i < upcomingBirthdays.length; i++) {
                 const data = upcomingBirthdays[i];
-                const driveIdOrUrl = getDriveIdOrUrl(data['Photo'] || data['photo']);
+                const driveIdOrUrl = getDriveIdOrUrl(data.photo);
 
                 let badgeText = "";
                 if (data.daysUntil === 0) badgeText = `Today • ${data.bdayString}`;
@@ -1372,7 +2022,6 @@
 
                 resultsContainer.appendChild(card);
 
-                // enableRetinaScaling: false cuts iOS canvas memory by 9x
                 const fabCanvas = new fabric.Canvas(canvasId, {
                     preserveObjectStacking: true,
                     enableRetinaScaling: false
@@ -1466,7 +2115,6 @@
                     imgEl.src = objUrl;
                 };
 
-                // iOS Share Sheet / Gallery Save + Desktop Download
                 saveBtn.onclick = async () => {
                     fabCanvas.discardActiveObject();
                     fabCanvas.renderAll();
@@ -1513,12 +2161,11 @@
                     }
                 };
 
-                // Yield 50ms between cards so iOS WebKit releases transient GPU memory smoothly
                 await sleep(50);
             }
 
         } catch (err) {
-            alert("An error occurred: " + err);
+            alert("An error occurred: " + err.message);
             resultsContainer.innerHTML = '';
         } finally {
             genBtn.disabled = false;
