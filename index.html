@@ -49,6 +49,7 @@
             --accent-glow: rgba(10, 132, 255, 0.42);
             --success: #30d158;
             --success-bg: rgba(48, 209, 88, 0.16);
+            --whatsapp-glow: rgba(37, 211, 102, 0.38);
             --chip-bg: rgba(10, 132, 255, 0.18);
             --chip-border: rgba(10, 132, 255, 0.35);
 
@@ -56,10 +57,9 @@
             --orb-2: radial-gradient(circle, rgba(191, 90, 242, 0.55) 0%, rgba(191, 90, 242, 0) 70%);
             --orb-3: radial-gradient(circle, rgba(48, 209, 88, 0.40) 0%, rgba(48, 209, 88, 0) 70%);
             --orb-4: radial-gradient(circle, rgba(94, 92, 230, 0.52) 0%, rgba(94, 92, 230, 0) 70%);
-            --art-stage-glow: radial-gradient(circle at 50% 56%, rgba(255, 184, 77, 0.22) 0%, rgba(191, 90, 242, 0.14) 40%, rgba(10, 132, 255, 0) 72%);
-            --string-stroke: rgba(255, 255, 255, 0.38);
+            --string-stroke: rgba(255, 255, 255, 0.40);
             --stand-fill: rgba(255, 255, 255, 0.16);
-            --stand-stroke: rgba(255, 255, 255, 0.35);
+            --stand-stroke: rgba(255, 255, 255, 0.38);
         }
 
         [data-theme="light"] {
@@ -89,6 +89,7 @@
             --accent-glow: rgba(0, 113, 227, 0.32);
             --success: #248a3d;
             --success-bg: rgba(52, 199, 89, 0.18);
+            --whatsapp-glow: rgba(37, 211, 102, 0.32);
             --chip-bg: rgba(0, 113, 227, 0.12);
             --chip-border: rgba(0, 113, 227, 0.25);
 
@@ -96,8 +97,7 @@
             --orb-2: radial-gradient(circle, rgba(175, 82, 222, 0.52) 0%, rgba(175, 82, 222, 0) 70%);
             --orb-3: radial-gradient(circle, rgba(52, 199, 89, 0.42) 0%, rgba(52, 199, 89, 0) 70%);
             --orb-4: radial-gradient(circle, rgba(255, 149, 0, 0.38) 0%, rgba(255, 149, 0, 0) 70%);
-            --art-stage-glow: radial-gradient(circle at 50% 56%, rgba(255, 179, 64, 0.34) 0%, rgba(175, 82, 222, 0.18) 42%, rgba(56, 152, 255, 0) 74%);
-            --string-stroke: rgba(30, 45, 80, 0.34);
+            --string-stroke: rgba(30, 45, 80, 0.36);
             --stand-fill: rgba(255, 255, 255, 0.72);
             --stand-stroke: rgba(255, 255, 255, 0.95);
         }
@@ -201,7 +201,7 @@
         }
 
         .app-shell {
-            max-width: 1080px;
+            max-width: 1120px;
             margin: 0 auto;
             padding: calc(16px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom));
             display: flex;
@@ -449,7 +449,7 @@
         /* Minimal Hero Title */
         .hero {
             text-align: center;
-            margin: 8px 0 26px;
+            margin: 8px 0 24px;
         }
 
         .hero h1 {
@@ -470,7 +470,7 @@
             border-radius: 32px;
             padding: 24px 26px;
             box-shadow: var(--glass-shadow);
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             overflow: hidden;
             transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
@@ -644,7 +644,7 @@
         .liquid-btn-primary:disabled { opacity: 0.7; cursor: wait; }
 
         /* =========================================================
-           ANIMATED START SCREEN BIRTHDAY ARTWORK STAGE
+           SEAMLESS CELEBRATION ARTWORK STAGE (NO BOXY SHADE)
            ========================================================= */
         .welcome-art-stage {
             grid-column: 1 / -1;
@@ -652,35 +652,60 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 8px 0 6px;
+            gap: 8px;
+            padding: 4px 0 0;
             position: relative;
+            background: transparent;
             animation: artFadeIn 0.85s var(--spring) forwards;
         }
 
         @keyframes artFadeIn {
-            from { opacity: 0; transform: translateY(14px) scale(0.96); }
+            from { opacity: 0; transform: translateY(14px) scale(0.97); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        .art-stage-wrapper {
-            position: relative;
-            width: 100%;
+        .art-centerpiece {
+            flex: 1 1 560px;
             max-width: 600px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--art-stage-glow);
-            border-radius: 36px;
-            padding: 8px 12px;
+            background: transparent;
+        }
+
+        .desktop-art-wing {
+            flex: 1 1 230px;
+            max-width: 255px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+
+        /* Hide extra desktop artworks on mobile screens */
+        @media (max-width: 768px) {
+            .desktop-art-wing {
+                display: none !important;
+            }
+            .art-centerpiece {
+                max-width: 440px;
+            }
         }
 
         .birthday-artwork-svg {
             width: 100%;
-            max-width: 540px;
             height: auto;
             overflow: visible;
             display: block;
-            filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.25));
+            filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.24));
+        }
+
+        .wing-artwork-svg {
+            width: 100%;
+            height: auto;
+            overflow: visible;
+            display: block;
+            filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.22));
         }
 
         /* GPU-Accelerated SVG Celebration Animations */
@@ -736,7 +761,29 @@
 
         @keyframes cakeHover {
             0%   { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(0, -5px, 0); }
+            100% { transform: translate3d(0, -4px, 0); }
+        }
+
+        .svg-student-cheer-a {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: studentCheerA 2.6s ease-in-out infinite alternate;
+        }
+
+        .svg-student-cheer-b {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: studentCheerB 2.9s ease-in-out 0.4s infinite alternate;
+        }
+
+        @keyframes studentCheerA {
+            0%   { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+            100% { transform: translate3d(0, -5px, 0) rotate(2deg); }
+        }
+
+        @keyframes studentCheerB {
+            0%   { transform: translate3d(0, -3px, 0) rotate(1.5deg); }
+            100% { transform: translate3d(0, 3px, 0) rotate(-2deg); }
         }
 
         .svg-candle-flame {
@@ -759,7 +806,7 @@
 
         @keyframes haloPulse {
             0%   { opacity: 0.45; transform: scale(0.88); }
-            100% { opacity: 0.92; transform: scale(1.18); }
+            100% { opacity: 0.92; transform: scale(1.16); }
         }
 
         .svg-star-1 {
@@ -919,10 +966,11 @@
             border: 1px solid var(--glass-border-strong);
         }
 
+        /* 3-Button Action Row: Replace Photo | Save Image | WhatsApp Share Icon */
         .card-actions {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            grid-template-columns: 1fr 1fr 52px;
+            gap: 10px;
             width: 100%;
             margin-top: 18px;
         }
@@ -931,16 +979,16 @@
             position: relative;
             overflow: hidden;
             min-height: 48px;
-            padding: 10px 14px;
+            padding: 10px 12px;
             border-radius: 999px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 600;
             font-family: inherit;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
+            gap: 6px;
             transition: transform 0.24s var(--bounce), box-shadow 0.25s ease, background 0.25s ease;
         }
 
@@ -996,6 +1044,61 @@
                 inset 0 1.5px 1.5px rgba(255, 255, 255, 0.8);
         }
 
+        .btn-glass-whatsapp {
+            padding: 0;
+            width: 52px;
+            background: linear-gradient(
+                135deg,
+                rgba(37, 211, 102, 0.88) 0%,
+                rgba(18, 140, 126, 0.88) 100%
+            );
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 
+                0 8px 20px -4px var(--whatsapp-glow),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.68),
+                inset 0 -1.5px 2px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-glass-whatsapp:hover {
+            transform: translateY(-1.5px) scale(1.03);
+            box-shadow: 
+                0 12px 26px -2px var(--whatsapp-glow),
+                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.82);
+        }
+
+        /* Floating Liquid Glass Toast Notification */
+        .glass-toast {
+            position: fixed;
+            bottom: calc(26px + env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 9998;
+            padding: 12px 20px;
+            border-radius: 999px;
+            background: var(--glass-surface-elevated);
+            backdrop-filter: blur(26px) saturate(200%);
+            -webkit-backdrop-filter: blur(26px) saturate(200%);
+            border: 1px solid var(--glass-border-strong);
+            box-shadow: var(--glass-shadow);
+            color: var(--text-primary);
+            font-size: 13.5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.35s var(--spring);
+            max-width: 92vw;
+            text-align: center;
+        }
+
+        .glass-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
         .status-card {
             grid-column: 1 / -1;
             width: 100%;
@@ -1026,7 +1129,7 @@
 
         .site-footer {
             margin-top: auto;
-            padding-top: 28px;
+            padding-top: 24px;
             text-align: center;
         }
 
@@ -1045,7 +1148,7 @@
             letter-spacing: 0.2px;
         }
 
-        /* Mobile GPU & Touch Optimization (Preserves Desktop Layout) */
+        /* Mobile GPU & Touch Optimization */
         @media (max-width: 768px) {
             .liquid-panel {
                 backdrop-filter: blur(20px) saturate(180%);
@@ -1063,10 +1166,11 @@
             .glass-nav-btn { padding: 7px 13px; font-size: 12.5px; }
             .hero { margin: 4px 0 18px; }
             .liquid-panel { padding: 18px 14px; border-radius: 26px; margin-bottom: 8px; }
-            .birthday-artwork-svg { max-width: 350px; }
+            .art-centerpiece { max-width: 375px; }
             .member-card { padding: 16px 12px 18px; border-radius: 26px; }
-            .card-actions { gap: 8px; }
-            .liquid-pill-btn { font-size: 13.5px; padding: 10px 10px; }
+            .card-actions { grid-template-columns: 1fr 1fr 48px; gap: 8px; }
+            .liquid-pill-btn { font-size: 13px; padding: 10px 8px; }
+            .btn-glass-whatsapp { width: 48px; }
         }
     </style>
 </head>
@@ -1189,12 +1293,106 @@
         </button>
     </section>
 
-    <!-- Initial Start Screen Animated Birthday Artwork -->
+    <!-- Initial Start Screen Celebration Stage -->
     <main id="results">
         <div class="welcome-art-stage" id="welcomeArtStage" aria-hidden="true">
-            <div class="art-stage-wrapper">
-                <svg class="birthday-artwork-svg" viewBox="0 0 540 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+            <!-- DESKTOP-ONLY LEFT CELEBRATION ARTWORK (Hidden on Mobile) -->
+            <div class="desktop-art-wing">
+                <svg class="wing-artwork-svg" viewBox="0 0 250 300" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
+                        <radialGradient id="wingGlowL" cx="50%" cy="55%" r="48%">
+                            <stop offset="0%" stop-color="#0a84ff" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#0a84ff" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="giftBoxBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#3898ff"/>
+                            <stop offset="100%" stop-color="#2c2a8a"/>
+                        </linearGradient>
+                        <linearGradient id="giftBoxCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff6b9d"/>
+                            <stop offset="100%" stop-color="#b81d52"/>
+                        </linearGradient>
+                        <linearGradient id="ribbonGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffe785"/>
+                            <stop offset="100%" stop-color="#ff9f0a"/>
+                        </linearGradient>
+                        <radialGradient id="starBalL" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#a5f3fc"/>
+                            <stop offset="50%" stop-color="#06b6d4"/>
+                            <stop offset="100%" stop-color="#155e75"/>
+                        </radialGradient>
+                    </defs>
+
+                    <circle cx="125" cy="175" r="105" fill="url(#wingGlowL)"/>
+
+                    <!-- Festive Overhead Bunting Flags -->
+                    <path d="M12 24 Q120 68 236 28" stroke="var(--string-stroke)" stroke-width="1.6" fill="none"/>
+                    <polygon points="34,33 54,39 41,58" fill="#ff375f"/>
+                    <polygon points="74,44 96,47 84,68" fill="#ffd60a"/>
+                    <polygon points="118,48 140,48 129,70" fill="#30d158"/>
+                    <polygon points="162,45 184,41 175,63" fill="#0a84ff"/>
+                    <polygon points="202,36 222,31 215,52" fill="#bf5af2"/>
+
+                    <!-- Floating Cyan Star Balloon -->
+                    <g class="svg-balloon-1">
+                        <path d="M74 146 C68 175, 86 198, 78 225" stroke="var(--string-stroke)" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M74 72 L84 96 L110 99 L90 116 L96 142 L74 128 L52 142 L58 116 L38 99 L64 96 Z" fill="url(#starBalL)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+                    </g>
+
+                    <!-- Clinking Celebration Glasses with Sparkle Bubbles -->
+                    <g class="svg-confetti-a">
+                        <g transform="translate(148, 108) rotate(-14)">
+                            <path d="M0 0 L18 0 L15 24 C14 29 4 29 3 24 Z" fill="rgba(255,230,109,0.75)" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/>
+                            <line x1="9" y1="28" x2="9" y2="46" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+                            <ellipse cx="9" cy="46" rx="7" ry="2.2" fill="rgba(255,255,255,0.65)"/>
+                        </g>
+                        <g transform="translate(178, 104) rotate(14)">
+                            <path d="M0 0 L18 0 L15 24 C14 29 4 29 3 24 Z" fill="rgba(100,210,255,0.75)" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/>
+                            <line x1="9" y1="28" x2="9" y2="46" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+                            <ellipse cx="9" cy="46" rx="7" ry="2.2" fill="rgba(255,255,255,0.65)"/>
+                        </g>
+                        <circle cx="171" cy="88" r="2.6" fill="#ffd60a"/>
+                        <circle cx="164" cy="79" r="2" fill="#64d2ff"/>
+                        <circle cx="180" cy="81" r="2.2" fill="#ff6b9d"/>
+                    </g>
+
+                    <!-- Stacked Wrapped Birthday Presents -->
+                    <g class="svg-cake-group">
+                        <!-- Large Bottom Gift Box -->
+                        <rect x="52" y="214" width="84" height="58" rx="10" fill="url(#giftBoxBlue)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+                        <rect x="48" y="205" width="92" height="14" rx="5" fill="#4aa3ff" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+                        <rect x="88" y="205" width="12" height="67" fill="url(#ribbonGold)"/>
+                        <!-- Satin Bow -->
+                        <path d="M94 205 C80 190, 68 198, 84 205 Z" fill="url(#ribbonGold)"/>
+                        <path d="M94 205 C108 190, 120 198, 104 205 Z" fill="url(#ribbonGold)"/>
+
+                        <!-- Smaller Top-Right Gift Box -->
+                        <rect x="142" y="228" width="62" height="44" rx="9" fill="url(#giftBoxCoral)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+                        <rect x="139" y="220" width="68" height="12" rx="4.5" fill="#ff85b1" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+                        <rect x="168" y="220" width="10" height="52" fill="#ffffff" opacity="0.9"/>
+                        <path d="M173 220 C162 208, 152 214, 165 220 Z" fill="#ffffff"/>
+                        <path d="M173 220 C184 208, 194 214, 181 220 Z" fill="#ffffff"/>
+                    </g>
+
+                    <!-- Twinkling Sparkles -->
+                    <path class="svg-star-1" d="M126 154 L128 161 L135 163 L128 165 L126 172 L124 165 L117 163 L124 161 Z" fill="#ffd60a"/>
+                    <path class="svg-star-2" d="M36 174 L38 180 L44 182 L38 184 L36 190 L34 184 L28 182 L34 180 Z" fill="#30d158"/>
+                    <path class="svg-star-3" d="M214 176 L216 182 L222 184 L216 186 L214 192 L212 186 L206 184 L212 182 Z" fill="#bf5af2"/>
+                </svg>
+            </div>
+
+            <!-- CENTERPIECE ARTWORK: CAKE + HAPPY BOYS & GIRLS CELEBRATING (Mobile & Desktop) -->
+            <div class="art-centerpiece">
+                <svg class="birthday-artwork-svg" viewBox="0 0 640 315" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Seamless Circular Ambient Glow -->
+                        <radialGradient id="centerAura" cx="50%" cy="54%" r="46%">
+                            <stop offset="0%" stop-color="#ffb84d" stop-opacity="0.24"/>
+                            <stop offset="52%" stop-color="#bf5af2" stop-opacity="0.12"/>
+                            <stop offset="100%" stop-color="#0a84ff" stop-opacity="0"/>
+                        </radialGradient>
+
                         <!-- Glossy Balloon Gradients -->
                         <radialGradient id="balBlue" cx="35%" cy="28%" r="70%">
                             <stop offset="0%" stop-color="#70d7ff"/>
@@ -1238,8 +1436,8 @@
                             <stop offset="100%" stop-color="#ff9f0a"/>
                         </linearGradient>
                         <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#ffd60a" stop-opacity="0.9"/>
-                            <stop offset="55%" stop-color="#ff9f0a" stop-opacity="0.35"/>
+                            <stop offset="0%" stop-color="#ffd60a" stop-opacity="0.92"/>
+                            <stop offset="55%" stop-color="#ff9f0a" stop-opacity="0.34"/>
                             <stop offset="100%" stop-color="#ff9f0a" stop-opacity="0"/>
                         </radialGradient>
                         <linearGradient id="flameCore" x1="50%" y1="0%" x2="50%" y2="100%">
@@ -1247,103 +1445,258 @@
                             <stop offset="45%" stop-color="#ffe66d"/>
                             <stop offset="100%" stop-color="#ff6b00"/>
                         </linearGradient>
+
+                        <!-- Student Outfit & Skin Gradients -->
+                        <linearGradient id="skinWarm1" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#f5c29b"/>
+                            <stop offset="100%" stop-color="#e09f73"/>
+                        </linearGradient>
+                        <linearGradient id="skinWarm2" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#e7ad84"/>
+                            <stop offset="100%" stop-color="#cb8b60"/>
+                        </linearGradient>
+                        <linearGradient id="outfitCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff6b9d"/>
+                            <stop offset="100%" stop-color="#d93870"/>
+                        </linearGradient>
+                        <linearGradient id="outfitBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#3898ff"/>
+                            <stop offset="100%" stop-color="#2c2a8a"/>
+                        </linearGradient>
+                        <linearGradient id="outfitEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#34d399"/>
+                            <stop offset="100%" stop-color="#059669"/>
+                        </linearGradient>
+                        <linearGradient id="outfitViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#c084fc"/>
+                            <stop offset="100%" stop-color="#6d28d9"/>
+                        </linearGradient>
                     </defs>
 
-                    <!-- Ambient Orbit Rings -->
-                    <ellipse cx="270" cy="196" rx="185" ry="34" stroke="var(--string-stroke)" stroke-width="1" stroke-dasharray="5 7" opacity="0.65"/>
-                    <ellipse cx="270" cy="196" rx="135" ry="22" stroke="var(--string-stroke)" stroke-width="1" opacity="0.45"/>
+                    <circle cx="320" cy="175" r="150" fill="url(#centerAura)"/>
+                    <ellipse cx="320" cy="268" rx="235" ry="26" stroke="var(--string-stroke)" stroke-width="1.1" stroke-dasharray="5 7" opacity="0.6"/>
 
-                    <!-- Left Back Balloon (Purple) -->
+                    <!-- ================= FLOATING BALLOONS ================= -->
                     <g class="svg-balloon-2">
-                        <path d="M134 128 C126 155, 146 176, 138 205" stroke="var(--string-stroke)" stroke-width="1.6" stroke-linecap="round"/>
-                        <ellipse cx="134" cy="86" rx="31" ry="38" fill="url(#balPurple)"/>
-                        <polygon points="134,124 129,130 139,130" fill="#bf5af2"/>
-                        <path d="M118 67 C121 58, 129 54, 135 55" stroke="rgba(255,255,255,0.65)" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M178 122 C170 148, 188 168, 180 196" stroke="var(--string-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+                        <ellipse cx="178" cy="84" rx="26" ry="32" fill="url(#balPurple)"/>
+                        <polygon points="178,116 174,122 182,122" fill="#bf5af2"/>
+                        <path d="M165 68 C168 60, 174 57, 179 58" stroke="rgba(255,255,255,0.65)" stroke-width="2.8" stroke-linecap="round"/>
                     </g>
 
-                    <!-- Left Front Balloon (Blue) -->
                     <g class="svg-balloon-1">
-                        <path d="M88 152 C98 180, 78 202, 92 232" stroke="var(--string-stroke)" stroke-width="1.8" stroke-linecap="round"/>
-                        <ellipse cx="88" cy="105" rx="36" ry="44" fill="url(#balBlue)"/>
-                        <polygon points="88,149 82,156 94,156" fill="#0a84ff"/>
-                        <path d="M69 83 C73 72, 82 67, 90 68" stroke="rgba(255,255,255,0.72)" stroke-width="3.6" stroke-linecap="round"/>
-                        <circle cx="67" cy="95" r="2.2" fill="rgba(255,255,255,0.7)"/>
+                        <path d="M68 142 C76 168, 60 190, 72 216" stroke="var(--string-stroke)" stroke-width="1.6" stroke-linecap="round"/>
+                        <ellipse cx="68" cy="100" rx="30" ry="37" fill="url(#balBlue)"/>
+                        <polygon points="68,137 63,143 73,143" fill="#0a84ff"/>
+                        <path d="M52 81 C56 72, 63 68, 70 69" stroke="rgba(255,255,255,0.72)" stroke-width="3.2" stroke-linecap="round"/>
                     </g>
 
-                    <!-- Right Back Balloon (Gold) -->
                     <g class="svg-balloon-4">
-                        <path d="M406 128 C414 155, 394 176, 402 205" stroke="var(--string-stroke)" stroke-width="1.6" stroke-linecap="round"/>
-                        <ellipse cx="406" cy="86" rx="31" ry="38" fill="url(#balGold)"/>
-                        <polygon points="406,124 401,130 411,130" fill="#ff9f0a"/>
-                        <path d="M390 67 C393 58, 401 54, 407 55" stroke="rgba(255,255,255,0.68)" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M462 122 C470 148, 452 168, 460 196" stroke="var(--string-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+                        <ellipse cx="462" cy="84" rx="26" ry="32" fill="url(#balGold)"/>
+                        <polygon points="462,116 458,122 466,122" fill="#ff9f0a"/>
+                        <path d="M449 68 C452 60, 458 57, 463 58" stroke="rgba(255,255,255,0.68)" stroke-width="2.8" stroke-linecap="round"/>
                     </g>
 
-                    <!-- Right Front Balloon (Coral-Rose) -->
                     <g class="svg-balloon-3">
-                        <path d="M452 152 C442 180, 462 202, 448 232" stroke="var(--string-stroke)" stroke-width="1.8" stroke-linecap="round"/>
-                        <ellipse cx="452" cy="105" rx="36" ry="44" fill="url(#balCoral)"/>
-                        <polygon points="452,149 446,156 458,156" fill="#ff375f"/>
-                        <path d="M433 83 C437 72, 446 67, 454 68" stroke="rgba(255,255,255,0.72)" stroke-width="3.6" stroke-linecap="round"/>
-                        <circle cx="431" cy="95" r="2.2" fill="rgba(255,255,255,0.7)"/>
+                        <path d="M572 142 C564 168, 580 190, 568 216" stroke="var(--string-stroke)" stroke-width="1.6" stroke-linecap="round"/>
+                        <ellipse cx="572" cy="100" rx="30" ry="37" fill="url(#balCoral)"/>
+                        <polygon points="572,137 567,143 577,143" fill="#ff375f"/>
+                        <path d="M556 81 C560 72, 567 68, 574 69" stroke="rgba(255,255,255,0.72)" stroke-width="3.2" stroke-linecap="round"/>
                     </g>
 
-                    <!-- Centerpiece Liquid Glass Cake Pedestal & Two-Tier Cake -->
+                    <!-- ================= HAPPY BOYS & GIRLS CELEBRATING AROUND THE CAKE ================= -->
+
+                    <!-- 1. Left Back Boy -->
+                    <g class="svg-student-cheer-b">
+                        <path d="M168 216 Q150 192 146 172" stroke="url(#outfitBlue)" stroke-width="11" stroke-linecap="round" fill="none"/>
+                        <circle cx="146" cy="170" r="5.5" fill="url(#skinWarm2)"/>
+                        <path d="M204 216 Q218 194 222 176" stroke="url(#outfitBlue)" stroke-width="11" stroke-linecap="round" fill="none"/>
+                        <circle cx="222" cy="174" r="5.5" fill="url(#skinWarm2)"/>
+                        <path d="M164 268 L168 214 C168 206, 204 206, 204 214 L208 268 Z" fill="url(#outfitBlue)" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                        <rect x="181" y="195" width="10" height="12" rx="4" fill="url(#skinWarm2)"/>
+                        <circle cx="186" cy="178" r="19" fill="url(#skinWarm2)"/>
+                        <path d="M167 175 C166 157, 206 157, 205 175 C202 166, 192 164, 186 165 C178 164, 170 167, 167 175 Z" fill="#1e2230"/>
+                        <polygon points="186,136 176,161 196,161" fill="#30d158" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                        <circle cx="186" cy="135" r="3.5" fill="#ffd60a"/>
+                        <path d="M178 176 Q181 172 184 176" stroke="#1e2230" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M190 176 Q193 172 196 176" stroke="#1e2230" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M180 184 Q187 192 194 184 Z" fill="#ffffff"/>
+                    </g>
+
+                    <!-- 2. Left Foreground Girl -->
+                    <g class="svg-student-cheer-a">
+                        <path d="M102 184 C94 206, 94 236, 102 254 L144 254 C150 236, 150 206, 142 184 Z" fill="#231f2e"/>
+                        <path d="M104 224 Q84 206 80 186" stroke="url(#skinWarm1)" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+                        <path d="M140 224 Q158 212 168 196" stroke="url(#skinWarm1)" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+                        <line x1="168" y1="196" x2="180" y2="174" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round"/>
+                        <path class="svg-star-1" d="M180 162 L183 171 L192 174 L183 177 L180 186 L177 177 L168 174 L177 171 Z" fill="#ffd60a"/>
+                        <path d="M98 272 L104 220 C105 212, 139 212, 140 220 L146 272 Z" fill="url(#outfitCoral)" stroke="rgba(255,255,255,0.32)" stroke-width="1"/>
+                        <rect x="117" y="201" width="10" height="12" rx="4" fill="url(#skinWarm1)"/>
+                        <circle cx="122" cy="184" r="19.5" fill="url(#skinWarm1)"/>
+                        <path d="M102 182 C102 162, 142 162, 142 182 C136 171, 126 170, 121 174 C115 170, 107 172, 102 182 Z" fill="#231f2e"/>
+                        <polygon points="122,140 112,165 132,165" fill="#ffd60a" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                        <circle cx="122" cy="139" r="3.5" fill="#ff375f"/>
+                        <path d="M113 182 Q116 178 119 182" stroke="#231f2e" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M125 182 Q128 178 131 182" stroke="#231f2e" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <circle cx="112" cy="187" r="2.8" fill="#ff6b9d" opacity="0.5"/>
+                        <circle cx="132" cy="187" r="2.8" fill="#ff6b9d" opacity="0.5"/>
+                        <path d="M116 190 Q122 197 128 190" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                    </g>
+
+                    <!-- 3. Right Back Girl -->
+                    <g class="svg-student-cheer-a">
+                        <circle cx="472" cy="162" r="11" fill="#231f2e"/>
+                        <path d="M436 216 Q420 196 416 178" stroke="url(#skinWarm1)" stroke-width="9" stroke-linecap="round" fill="none"/>
+                        <path d="M472 216 Q488 194 492 174" stroke="url(#skinWarm1)" stroke-width="9" stroke-linecap="round" fill="none"/>
+                        <path d="M432 268 L436 214 C436 206, 472 206, 472 214 L476 268 Z" fill="url(#outfitEmerald)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                        <rect x="449" y="195" width="10" height="12" rx="4" fill="url(#skinWarm1)"/>
+                        <circle cx="454" cy="178" r="19" fill="url(#skinWarm1)"/>
+                        <path d="M435 176 C435 157, 473 157, 473 176 C467 167, 459 166, 454 169 C448 166, 440 167, 435 176 Z" fill="#231f2e"/>
+                        <polygon points="454,136 444,161 464,161" fill="#bf5af2" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                        <circle cx="454" cy="135" r="3.5" fill="#64d2ff"/>
+                        <path d="M445 176 Q448 172 451 176" stroke="#231f2e" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M457 176 Q460 172 463 176" stroke="#231f2e" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M448 184 Q454 191 460 184 Z" fill="#ffffff"/>
+                    </g>
+
+                    <!-- 4. Right Foreground Boy -->
+                    <g class="svg-student-cheer-b">
+                        <path d="M536 224 Q556 204 560 184" stroke="url(#outfitViolet)" stroke-width="10.5" stroke-linecap="round" fill="none"/>
+                        <circle cx="560" cy="182" r="5.5" fill="url(#skinWarm2)"/>
+                        <path d="M494 272 L500 220 C501 212, 535 212, 536 220 L542 272 Z" fill="url(#outfitViolet)" stroke="rgba(255,255,255,0.32)" stroke-width="1"/>
+                        <path d="M500 224 Q484 232 476 238" stroke="url(#outfitViolet)" stroke-width="10" stroke-linecap="round" fill="none"/>
+                        <rect x="456" y="226" width="32" height="26" rx="5" fill="#ffd60a" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                        <rect x="469" y="226" width="6" height="26" fill="#ff375f"/>
+                        <path d="M472 226 C465 218, 459 222, 467 226 Z" fill="#ff375f"/>
+                        <path d="M472 226 C479 218, 485 222, 477 226 Z" fill="#ff375f"/>
+                        <rect x="513" y="201" width="10" height="12" rx="4" fill="url(#skinWarm2)"/>
+                        <circle cx="518" cy="184" r="19.5" fill="url(#skinWarm2)"/>
+                        <path d="M498 181 C498 161, 538 161, 538 181 C533 171, 524 169, 518 171 C510 169, 502 172, 498 181 Z" fill="#181b26"/>
+                        <polygon points="518,140 508,165 528,165" fill="#0a84ff" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                        <circle cx="518" cy="139" r="3.5" fill="#ffd60a"/>
+                        <path d="M509 182 Q512 178 515 182" stroke="#181b26" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M521 182 Q524 178 527 182" stroke="#181b26" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M511 190 Q518 197 525 190" stroke="#5c240c" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                    </g>
+
+                    <!-- ================= CENTERPIECE LIQUID GLASS CAKE & STAND ================= -->
                     <g class="svg-cake-group">
-                        <!-- Glass Cake Stand -->
-                        <ellipse cx="270" cy="236" rx="54" ry="10" fill="var(--stand-fill)" stroke="var(--stand-stroke)" stroke-width="1.2"/>
-                        <path d="M258 206 L282 206 L288 234 L252 234 Z" fill="var(--stand-fill)" stroke="var(--stand-stroke)" stroke-width="1.2"/>
-                        <rect x="182" y="196" width="176" height="12" rx="6" fill="var(--stand-fill)" stroke="var(--stand-stroke)" stroke-width="1.4"/>
+                        <ellipse cx="320" cy="272" rx="54" ry="10" fill="var(--stand-fill)" stroke="var(--stand-stroke)" stroke-width="1.2"/>
+                        <path d="M308 242 L332 242 L338 270 L302 270 Z" fill="var(--stand-fill)" stroke="var(--stand-stroke)" stroke-width="1.2"/>
+                        <rect x="232" y="232" width="176" height="12" rx="6" fill="var(--stand-fill)" stroke="var(--stand-stroke)" stroke-width="1.4"/>
 
-                        <!-- Bottom Cake Tier -->
-                        <rect x="200" y="146" width="140" height="50" rx="14" fill="url(#cakeLower)" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
-                        <!-- Bottom Tier Frosting Drips -->
-                        <path d="M200 156 C200 148, 206 146, 214 146 L326 146 C334 146, 340 148, 340 156 L340 164 C340 170, 331 170, 331 163 C331 158, 323 158, 323 166 C323 173, 313 173, 313 164 C313 158, 304 158, 304 168 C304 176, 293 176, 293 165 C293 158, 283 158, 283 166 C283 173, 273 173, 273 164 C273 158, 263 158, 263 168 C263 175, 252 175, 252 164 C252 158, 242 158, 242 166 C242 172, 232 172, 232 163 C232 158, 222 158, 222 167 C222 174, 211 174, 211 163 C211 158, 200 159, 200 165 Z" fill="url(#frostingGrad)"/>
-                        <!-- Decorative Gold Pearls on Bottom Tier -->
-                        <circle cx="220" cy="184" r="3.2" fill="#ffd60a"/>
-                        <circle cx="245" cy="184" r="3.2" fill="#64d2ff"/>
-                        <circle cx="270" cy="184" r="3.2" fill="#ffd60a"/>
-                        <circle cx="295" cy="184" r="3.2" fill="#64d2ff"/>
-                        <circle cx="320" cy="184" r="3.2" fill="#ffd60a"/>
+                        <rect x="250" y="182" width="140" height="50" rx="14" fill="url(#cakeLower)" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/>
+                        <path d="M250 192 C250 184, 256 182, 264 182 L376 182 C384 182, 390 184, 390 192 L390 200 C390 206, 381 206, 381 199 C381 194, 373 194, 373 202 C373 209, 363 209, 363 200 C363 194, 354 194, 354 204 C354 212, 343 212, 343 201 C343 194, 333 194, 333 202 C333 209, 323 209, 323 200 C323 194, 313 194, 313 204 C313 211, 302 211, 302 200 C302 194, 292 194, 292 202 C292 208, 282 208, 282 199 C282 194, 272 194, 272 203 C272 210, 261 210, 261 199 C261 194, 250 195, 250 201 Z" fill="url(#frostingGrad)"/>
+                        <circle cx="270" cy="220" r="3.2" fill="#ffd60a"/>
+                        <circle cx="295" cy="220" r="3.2" fill="#64d2ff"/>
+                        <circle cx="320" cy="220" r="3.2" fill="#ffd60a"/>
+                        <circle cx="345" cy="220" r="3.2" fill="#64d2ff"/>
+                        <circle cx="370" cy="220" r="3.2" fill="#ffd60a"/>
 
-                        <!-- Top Cake Tier -->
-                        <rect x="224" y="102" width="92" height="44" rx="12" fill="url(#cakeUpper)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
-                        <!-- Top Tier Frosting Drips -->
-                        <path d="M224 111 C224 104, 229 102, 236 102 L304 102 C311 102, 316 104, 316 111 L316 117 C316 122, 308 122, 308 116 C308 112, 301 112, 301 119 C301 125, 292 125, 292 117 C292 112, 284 112, 284 121 C284 127, 275 127, 275 118 C275 112, 266 112, 266 120 C266 126, 257 126, 257 117 C257 112, 248 112, 248 119 C248 124, 240 124, 240 116 C240 112, 232 112, 232 119 C232 124, 224 123, 224 117 Z" fill="url(#frostingGrad)"/>
-                        <!-- Sprinkles on Top Tier -->
-                        <rect x="241" y="132" width="7" height="3" rx="1.5" transform="rotate(-18 241 132)" fill="#ffd60a"/>
-                        <rect x="267" y="134" width="7" height="3" rx="1.5" transform="rotate(14 267 134)" fill="#70d7ff"/>
-                        <rect x="292" y="131" width="7" height="3" rx="1.5" transform="rotate(-22 292 131)" fill="#30d158"/>
+                        <rect x="274" y="138" width="92" height="44" rx="12" fill="url(#cakeUpper)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+                        <path d="M274 147 C274 140, 279 138, 286 138 L354 138 C361 138, 366 140, 366 147 L366 153 C366 158, 358 158, 358 152 C358 148, 351 148, 351 155 C351 161, 342 161, 342 153 C342 148, 334 148, 334 157 C334 163, 325 163, 325 154 C325 148, 316 148, 316 156 C316 162, 307 162, 307 153 C307 148, 298 148, 298 155 C298 160, 290 160, 290 152 C290 148, 282 148, 282 155 C282 160, 274 159, 274 153 Z" fill="url(#frostingGrad)"/>
+                        <rect x="291" y="168" width="7" height="3" rx="1.5" transform="rotate(-18 291 168)" fill="#ffd60a"/>
+                        <rect x="317" y="170" width="7" height="3" rx="1.5" transform="rotate(14 317 170)" fill="#70d7ff"/>
+                        <rect x="342" y="167" width="7" height="3" rx="1.5" transform="rotate(-22 342 167)" fill="#30d158"/>
 
-                        <!-- Celebration Candle -->
-                        <rect x="265" y="68" width="10" height="34" rx="4" fill="url(#candleBody)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
-                        <path d="M265 77 L275 73 M265 86 L275 82 M265 95 L275 91" stroke="#ff6b00" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
-                        <line x1="270" y1="68" x2="270" y2="62" stroke="#3a2a1d" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="315" y="104" width="10" height="34" rx="4" fill="url(#candleBody)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                        <path d="M315 113 L325 109 M315 122 L325 118 M315 131 L325 127" stroke="#ff6b00" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+                        <line x1="320" y1="104" x2="320" y2="98" stroke="#3a2a1d" stroke-width="2" stroke-linecap="round"/>
 
-                        <!-- Animated Flame & Halo -->
-                        <circle class="svg-candle-halo" cx="270" cy="49" r="24" fill="url(#flameGlow)"/>
-                        <path class="svg-candle-flame" d="M270 33 C276 42, 279 49, 276 56 C274 60, 266 60, 264 56 C261 49, 264 42, 270 33 Z" fill="url(#flameCore)"/>
+                        <circle class="svg-candle-halo" cx="320" cy="85" r="24" fill="url(#flameGlow)"/>
+                        <path class="svg-candle-flame" d="M320 69 C326 78, 329 85, 326 92 C324 96, 316 96, 314 92 C311 85, 314 78, 320 69 Z" fill="url(#flameCore)"/>
                     </g>
 
-                    <!-- Twinkling 4-Point Sparkle Stars -->
-                    <path class="svg-star-1" d="M188 54 L191 63 L200 66 L191 69 L188 78 L185 69 L176 66 L185 63 Z" fill="#ffd60a"/>
-                    <path class="svg-star-2" d="M352 48 L355 58 L365 61 L355 64 L352 74 L349 64 L339 61 L349 58 Z" fill="#64d2ff"/>
-                    <path class="svg-star-3" d="M270 12 L272 19 L279 21 L272 23 L270 30 L268 23 L261 21 L268 19 Z" fill="#ff6b9d"/>
-                    <path class="svg-star-2" d="M164 148 L166 154 L172 156 L166 158 L164 164 L162 158 L156 156 L162 154 Z" fill="#30d158"/>
-                    <path class="svg-star-1" d="M378 144 L380 150 L386 152 L380 154 L378 160 L376 154 L370 152 L376 150 Z" fill="#bf5af2"/>
+                    <!-- Twinkling 4-Point Sparkle Stars & Ribbons -->
+                    <path class="svg-star-1" d="M238 68 L241 77 L250 80 L241 83 L238 92 L235 83 L226 80 L235 77 Z" fill="#ffd60a"/>
+                    <path class="svg-star-2" d="M402 64 L405 74 L415 77 L405 80 L402 90 L399 80 L389 77 L399 74 Z" fill="#64d2ff"/>
+                    <path class="svg-star-3" d="M320 26 L322 33 L329 35 L322 37 L320 44 L318 37 L311 35 L318 33 Z" fill="#ff6b9d"/>
 
-                    <!-- Floating Festive Confetti & Ribbons -->
                     <g class="svg-confetti-a">
-                        <rect x="208" y="84" width="11" height="5" rx="2.5" transform="rotate(-28 208 84)" fill="#30d158"/>
-                        <circle cx="176" cy="108" r="3.5" fill="#ffd60a"/>
-                        <path d="M148 34 Q156 26 164 34 T180 34" stroke="#64d2ff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        <rect x="256" y="112" width="11" height="5" rx="2.5" transform="rotate(-28 256 112)" fill="#30d158"/>
+                        <path d="M196 42 Q204 34 212 42 T228 42" stroke="#64d2ff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
                     </g>
                     <g class="svg-confetti-b">
-                        <rect x="322" y="80" width="11" height="5" rx="2.5" transform="rotate(26 322 80)" fill="#ff375f"/>
-                        <circle cx="364" cy="106" r="3.5" fill="#0a84ff"/>
-                        <path d="M362 32 Q370 24 378 32 T394 32" stroke="#ffd60a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        <rect x="374" y="108" width="11" height="5" rx="2.5" transform="rotate(26 374 108)" fill="#ff375f"/>
+                        <path d="M412 40 Q420 32 428 40 T444 40" stroke="#ffd60a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
                     </g>
                 </svg>
             </div>
+
+            <!-- DESKTOP-ONLY RIGHT CELEBRATION ARTWORK (Hidden on Mobile) -->
+            <div class="desktop-art-wing">
+                <svg class="wing-artwork-svg" viewBox="0 0 250 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="wingGlowR" cx="50%" cy="55%" r="48%">
+                            <stop offset="0%" stop-color="#bf5af2" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#bf5af2" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="popperCone" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ff9f0a"/>
+                            <stop offset="50%" stop-color="#ffd60a"/>
+                            <stop offset="100%" stop-color="#fff3b0"/>
+                        </linearGradient>
+                        <linearGradient id="giftBoxPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#c084fc"/>
+                            <stop offset="100%" stop-color="#5e2a84"/>
+                        </linearGradient>
+                        <radialGradient id="heartBalR" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ff9ea8"/>
+                            <stop offset="50%" stop-color="#ff375f"/>
+                            <stop offset="100%" stop-color="#8e1532"/>
+                        </radialGradient>
+                    </defs>
+
+                    <circle cx="125" cy="175" r="105" fill="url(#wingGlowR)"/>
+
+                    <!-- Festive Overhead Bunting Flags -->
+                    <path d="M14 28 Q130 68 238 24" stroke="var(--string-stroke)" stroke-width="1.6" fill="none"/>
+                    <polygon points="28,31 48,36 35,52" fill="#0a84ff"/>
+                    <polygon points="66,41 88,45 75,63" fill="#ff375f"/>
+                    <polygon points="110,48 132,48 121,70" fill="#ffd60a"/>
+                    <polygon points="154,47 176,44 166,68" fill="#bf5af2"/>
+                    <polygon points="196,39 216,33 209,58" fill="#30d158"/>
+
+                    <!-- Bursting Party Popper & Streamers -->
+                    <g class="svg-confetti-b">
+                        <polygon points="44,174 88,136 106,154" fill="url(#popperCone)" stroke="rgba(255,255,255,0.5)" stroke-width="1.2"/>
+                        <ellipse cx="97" cy="145" rx="6" ry="13" transform="rotate(-45 97 145)" fill="#7c2d12"/>
+                        <path d="M104 134 Q118 112 134 118 T156 102" stroke="#64d2ff" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                        <path d="M112 146 Q132 136 144 148 T168 140" stroke="#ff375f" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                        <path d="M96 124 Q102 104 116 100" stroke="#30d158" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                        <circle cx="136" cy="96" r="3.5" fill="#ffd60a"/>
+                        <circle cx="154" cy="124" r="3" fill="#bf5af2"/>
+                    </g>
+
+                    <!-- Floating Heart Balloon -->
+                    <g class="svg-balloon-3">
+                        <path d="M186 146 C192 174, 174 196, 182 222" stroke="var(--string-stroke)" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M186 144 C186 144, 152 120, 152 98 C152 84, 164 76, 175 82 C181 85, 184 90, 186 94 C188 90, 191 85, 197 82 C208 76, 220 84, 220 98 C220 120, 186 144, 186 144 Z" fill="url(#heartBalR)" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+                        <path d="M162 94 C164 87, 170 84, 174 86" stroke="rgba(255,255,255,0.7)" stroke-width="2.8" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Luxury Gift Boxes -->
+                    <g class="svg-cake-group">
+                        <rect x="104" y="212" width="90" height="60" rx="11" fill="url(#giftBoxPurple)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+                        <rect x="99" y="202" width="100" height="14" rx="5" fill="#d8b4fe" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                        <rect x="143" y="202" width="12" height="70" fill="#ffd60a"/>
+                        <path d="M149 202 C134 186, 120 195, 138 202 Z" fill="#ffd60a"/>
+                        <path d="M149 202 C164 186, 178 195, 160 202 Z" fill="#ffd60a"/>
+
+                        <rect x="48" y="230" width="50" height="42" rx="8" fill="#10b981" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+                        <rect x="69" y="230" width="8" height="42" fill="#ffffff" opacity="0.9"/>
+                        <path d="M73 230 C64 220, 56 225, 67 230 Z" fill="#ffffff"/>
+                        <path d="M73 230 C82 220, 90 225, 79 230 Z" fill="#ffffff"/>
+                    </g>
+
+                    <!-- Twinkling Sparkles -->
+                    <path class="svg-star-2" d="M124 164 L126 171 L133 173 L126 175 L124 182 L122 175 L115 173 L122 171 Z" fill="#ffd60a"/>
+                    <path class="svg-star-1" d="M214 166 L216 172 L222 174 L216 176 L214 182 L212 176 L206 174 L212 172 Z" fill="#64d2ff"/>
+                    <path class="svg-star-3" d="M36 196 L38 202 L44 204 L38 206 L36 212 L34 206 L28 204 L34 202 Z" fill="#ff6b9d"/>
+                </svg>
+            </div>
+
         </div>
     </main>
 
@@ -1351,6 +1704,9 @@
         <div class="footer-pill">Made with ❤️ By Kirulu Randil</div>
     </footer>
 </div>
+
+<!-- Toast Feedback Pill -->
+<div class="glass-toast" id="glassToast" role="status" aria-live="polite"></div>
 
 <script>
     // =========================================================
@@ -1413,6 +1769,212 @@
         el.addEventListener('pointermove', (e) => updateGlint(e.clientX, e.clientY), { passive: true });
     }
     attachGlassSpecular(document.getElementById('mainPanel'));
+
+    let toastTimer = null;
+    function showToast(message) {
+        const toast = document.getElementById('glassToast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 4200);
+    }
+
+    // =========================================================
+    // ZERO-LAG PRE-CACHED SPRITE ENGINE FOR 🎉 SPARKLES & CONFETTI
+    // =========================================================
+    const CELEBRATION_COLORS = ['#ffd60a', '#0a84ff', '#ff375f', '#30d158', '#bf5af2', '#64d2ff', '#ff9f0a', '#ffffff'];
+    const CELEBRATION_EMOJIS = ['🎉', '✨', '🎊', '⭐'];
+    let spriteCache = null;
+    let activeBurstRaf = null;
+
+    function getCelebrationSprites() {
+        if (spriteCache) return spriteCache;
+
+        const sparkleSprites = {};
+        const spriteSize = 36;
+        const half = spriteSize / 2;
+
+        // Pre-render glowing 4-point sparkle stars once (eliminates per-frame shadowBlur CPU lag)
+        for (let i = 0; i < CELEBRATION_COLORS.length; i++) {
+            const color = CELEBRATION_COLORS[i];
+            const off = document.createElement('canvas');
+            off.width = spriteSize;
+            off.height = spriteSize;
+            const octx = off.getContext('2d');
+
+            octx.translate(half, half);
+            octx.fillStyle = color;
+            octx.shadowColor = color;
+            octx.shadowBlur = 7;
+
+            const r = 10;
+            const inner = r * 0.28;
+            octx.beginPath();
+            octx.moveTo(0, -r);
+            octx.quadraticCurveTo(inner, -inner, r, 0);
+            octx.quadraticCurveTo(inner, inner, 0, r);
+            octx.quadraticCurveTo(-inner, inner, -r, 0);
+            octx.quadraticCurveTo(-inner, -inner, 0, -r);
+            octx.closePath();
+            octx.fill();
+
+            sparkleSprites[color] = off;
+        }
+
+        // Pre-render crisp emojis once (eliminates per-frame fillText glyph rasterization)
+        const emojiSprites = {};
+        const emojiSize = 34;
+        for (let i = 0; i < CELEBRATION_EMOJIS.length; i++) {
+            const em = CELEBRATION_EMOJIS[i];
+            const off = document.createElement('canvas');
+            off.width = emojiSize;
+            off.height = emojiSize;
+            const octx = off.getContext('2d');
+            octx.font = '24px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+            octx.textAlign = 'center';
+            octx.textBaseline = 'middle';
+            octx.fillText(em, emojiSize / 2, emojiSize / 2 + 1);
+            emojiSprites[em] = off;
+        }
+
+        spriteCache = { sparkleSprites, emojiSprites, spriteSize, emojiSize };
+        return spriteCache;
+    }
+
+    function triggerCelebrationSparkles() {
+        if (activeBurstRaf) {
+            cancelAnimationFrame(activeBurstRaf);
+            activeBurstRaf = null;
+        }
+        const existing = document.getElementById('celebrationBurstCanvas');
+        if (existing) existing.remove();
+
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        const isMobile = W <= 768;
+
+        // 1x viewport canvas with desynchronized hint for ultra-low GPU memory & fill-rate overhead
+        const canvas = document.createElement('canvas');
+        canvas.id = 'celebrationBurstCanvas';
+        canvas.width = W;
+        canvas.height = H;
+        canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;transform:translateZ(0);';
+        document.body.appendChild(canvas);
+
+        const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+        const { sparkleSprites, emojiSprites, spriteSize, emojiSize } = getCelebrationSprites();
+
+        const totalCount = isMobile ? 52 : 92;
+        const particles = new Array(totalCount);
+
+        for (let i = 0; i < totalCount; i++) {
+            const originRoll = i % 3;
+            let startX, startY, vx, vy;
+
+            if (originRoll === 0) {
+                startX = W * 0.14;
+                startY = H * 0.68;
+                const angle = -Math.PI / 2 + (Math.random() * 0.85 - 0.15);
+                const speed = (isMobile ? 9 : 13) + Math.random() * 10;
+                vx = Math.cos(angle) * speed;
+                vy = Math.sin(angle) * speed;
+            } else if (originRoll === 1) {
+                startX = W * 0.86;
+                startY = H * 0.68;
+                const angle = -Math.PI / 2 - (Math.random() * 0.85 - 0.15);
+                const speed = (isMobile ? 9 : 13) + Math.random() * 10;
+                vx = Math.cos(angle) * speed;
+                vy = Math.sin(angle) * speed;
+            } else {
+                startX = Math.random() * W;
+                startY = Math.random() * (H * 0.34);
+                vx = (Math.random() - 0.5) * 5.5;
+                vy = -2 - Math.random() * 5.5;
+            }
+
+            const typeRoll = Math.random();
+            let kind = 0; // 0 = sparkle sprite, 1 = confetti ribbon, 2 = emoji sprite
+            if (typeRoll < 0.20) kind = 2;
+            else if (typeRoll < 0.58) kind = 1;
+
+            const color = CELEBRATION_COLORS[i % CELEBRATION_COLORS.length];
+            const emoji = CELEBRATION_EMOJIS[i % CELEBRATION_EMOJIS.length];
+
+            particles[i] = {
+                x: startX,
+                y: startY,
+                vx,
+                vy,
+                gravity: 0.25 + Math.random() * 0.11,
+                drag: 0.976,
+                scale: 0.65 + Math.random() * 0.65,
+                color,
+                sprite: kind === 2 ? emojiSprites[emoji] : sparkleSprites[color],
+                spriteDim: kind === 2 ? emojiSize : spriteSize,
+                kind,
+                rotation: Math.random() * 6.283,
+                rotSpeed: (Math.random() - 0.5) * 0.2,
+                phase: Math.random() * 6.283,
+                alpha: 1,
+                decay: 0.011 + Math.random() * 0.007
+            };
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, W, H);
+            let alive = 0;
+
+            for (let i = 0; i < totalCount; i++) {
+                const p = particles[i];
+                if (p.alpha <= 0.02) continue;
+                alive++;
+
+                p.vx *= p.drag;
+                p.vy = p.vy * p.drag + p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.rotSpeed;
+                p.phase += 0.18;
+                p.alpha -= p.decay;
+
+                ctx.globalAlpha = p.alpha > 0 ? p.alpha : 0;
+
+                if (p.kind === 1) {
+                    // Lightweight filled confetti rectangle
+                    const cos = Math.cos(p.rotation);
+                    const sin = Math.sin(p.rotation);
+                    const flip = Math.cos(p.phase);
+                    ctx.setTransform(cos, sin, -sin, cos, p.x, p.y);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-5.5 * p.scale, -2.8 * p.scale * flip, 11 * p.scale, 5.6 * p.scale * flip);
+                } else {
+                    // Ultra-fast pre-cached sprite stamp (no shadowBlur or fillText per frame)
+                    const pulse = p.kind === 0 ? (0.78 + 0.28 * Math.sin(p.phase)) * p.scale : p.scale;
+                    const drawSize = p.spriteDim * pulse;
+                    const halfDraw = drawSize * 0.5;
+                    const rot = p.kind === 2 ? Math.sin(p.rotation) * 0.35 : p.rotation;
+                    const cos = Math.cos(rot);
+                    const sin = Math.sin(rot);
+                    ctx.setTransform(cos, sin, -sin, cos, p.x, p.y);
+                    ctx.drawImage(p.sprite, -halfDraw, -halfDraw, drawSize, drawSize);
+                }
+            }
+
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.globalAlpha = 1;
+
+            if (alive > 0) {
+                activeBurstRaf = requestAnimationFrame(animate);
+            } else {
+                activeBurstRaf = null;
+                canvas.remove();
+            }
+        }
+
+        activeBurstRaf = requestAnimationFrame(animate);
+    }
 
     // =========================================================
     // OPTIONAL SOURCES & SETTINGS DRAWER CONTROLS
@@ -1881,6 +2443,71 @@
     const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
     // =========================================================
+    // DIRECT WHATSAPP IMAGE SHARE HELPER
+    // =========================================================
+    async function shareCanvasToWhatsApp(fabCanvas, memberName, daysUntil) {
+        fabCanvas.discardActiveObject();
+        fabCanvas.renderAll();
+
+        let filePrefix = "UPCOMING";
+        if (daysUntil === 0) filePrefix = "TODAY";
+        if (daysUntil === 1) filePrefix = "TOMORROW";
+
+        const fileName = `Birthday_${filePrefix}_${memberName.replace(/\s+/g, '_')}.png`;
+        const wishText = `Happy Birthday ${memberName}! 🎂🎉✨`;
+
+        const blob = await new Promise((resolve) => {
+            fabCanvas.lowerCanvasEl.toBlob((b) => resolve(b), 'image/png', 1);
+        });
+
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        // 1. Mobile (iOS / Android): Native File Share Sheet sends actual PNG directly into WhatsApp
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+                await navigator.share({
+                    files: [file],
+                    title: `Happy Birthday ${memberName}`,
+                    text: wishText
+                });
+                return;
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            }
+        }
+
+        // 2. Desktop / Non-File-Share Browsers: Copy PNG image to clipboard & open WhatsApp
+        let copiedToClipboard = false;
+        if (navigator.clipboard && window.ClipboardItem) {
+            try {
+                await navigator.clipboard.write([
+                    new ClipboardItem({ 'image/png': blob })
+                ]);
+                copiedToClipboard = true;
+            } catch (e) {
+                copiedToClipboard = false;
+            }
+        }
+
+        if (!copiedToClipboard) {
+            const blobUrl = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.download = fileName;
+            link.href = blobUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+            showToast('Image downloaded! Opening WhatsApp to attach...');
+        } else {
+            showToast('Image copied! Opening WhatsApp — press Ctrl+V to paste & send');
+        }
+
+        const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(wishText)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================
     // MAIN GENERATION WORKFLOW
     // =========================================================
     async function generateWishes() {
@@ -2003,21 +2630,33 @@
                 replaceBtn.type = 'button';
                 replaceBtn.className = 'liquid-pill-btn btn-glass-replace';
                 replaceBtn.innerHTML = `
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-                    Replace Photo
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                    Replace
                 `;
 
                 const saveBtn = document.createElement('button');
                 saveBtn.type = 'button';
                 saveBtn.className = 'liquid-pill-btn btn-glass-save';
                 saveBtn.innerHTML = `
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                     Save Image
+                `;
+
+                const whatsappBtn = document.createElement('button');
+                whatsappBtn.type = 'button';
+                whatsappBtn.className = 'liquid-pill-btn btn-glass-whatsapp';
+                whatsappBtn.title = 'Share directly on WhatsApp';
+                whatsappBtn.setAttribute('aria-label', `Share ${data.name}'s birthday post on WhatsApp`);
+                whatsappBtn.innerHTML = `
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                    </svg>
                 `;
 
                 actionsRow.appendChild(hiddenPhotoInput);
                 actionsRow.appendChild(replaceBtn);
                 actionsRow.appendChild(saveBtn);
+                actionsRow.appendChild(whatsappBtn);
                 card.appendChild(actionsRow);
 
                 resultsContainer.appendChild(card);
@@ -2161,8 +2800,15 @@
                     }
                 };
 
-                await sleep(50);
+                whatsappBtn.onclick = () => {
+                    shareCanvasToWhatsApp(fabCanvas, data.name, data.daysUntil);
+                };
+
+                await sleep(40);
             }
+
+            // Fire ultra-smooth sprite sparkle burst once cards are ready
+            triggerCelebrationSparkles();
 
         } catch (err) {
             alert("An error occurred: " + err.message);
