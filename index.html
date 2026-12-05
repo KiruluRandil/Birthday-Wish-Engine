@@ -1172,6 +1172,41 @@
             .liquid-pill-btn { font-size: 13px; padding: 10px 8px; }
             .btn-glass-whatsapp { width: 48px; }
         }
+
+        /* ===== NEW FEATURES: tools, panels, season FX ===== */
+        #seasonFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+        .season-badge{display:block;margin:12px auto 0;padding:7px 16px;border-radius:999px;border:1px solid var(--chip-border);background:var(--chip-bg);color:var(--text-primary);font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+        .tool-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+        @media(max-width:560px){.tool-row{grid-template-columns:repeat(2,1fr)}}
+        .tool-btn,.tool-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:14px;border:1px solid var(--glass-border);background:var(--glass-tile);color:var(--text-primary);font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:transform .2s var(--bounce),background .2s}
+        .tool-chip{border-radius:999px}
+        .tool-btn:hover,.tool-chip:hover{background:var(--glass-tile-hover)}
+        .tool-btn:active,.tool-chip:active{transform:scale(.95)}
+        .tool-btn.active,.tool-chip.hl{background:var(--chip-bg);border-color:var(--accent)}
+        .tool-panel{display:none;margin-top:16px;padding:18px;border-radius:24px;border:1px solid var(--glass-border);background:var(--glass-surface);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:var(--glass-shadow)}
+        .tool-panel.open{display:block;animation:toolIn .35s var(--spring)}
+        @keyframes toolIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+        .tool-head,.studio-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+        .studio-row .url-input{flex:1 1 220px;width:auto}
+        .tool-sub{font-size:13px;color:var(--text-secondary);margin:2px 2px 10px}
+        .p-list{display:flex;flex-direction:column;gap:8px;max-height:460px;overflow-y:auto}
+        .p-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--glass-tile);border:1px solid var(--glass-border)}
+        .p-day{min-width:46px;text-align:center;line-height:1.1}
+        .p-day b{display:block;font-size:20px}
+        .p-day span{font-size:11px;color:var(--text-muted);text-transform:uppercase}
+        .p-info{flex:1;min-width:0}
+        .p-name{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .p-sub{font-size:12.5px;color:var(--text-secondary)}
+        .mini-btn{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--glass-border);background:var(--glass-tile);cursor:pointer;font-size:17px}
+        .tool-msg{padding:18px;text-align:center;color:var(--text-secondary);font-size:14px}
+        .stat-row{display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer}
+        .stat-m{width:40px;font-size:13px;color:var(--text-secondary)}
+        .stat-row.cur .stat-m{color:var(--accent);font-weight:700}
+        .stat-bar{flex:1;height:22px;border-radius:11px;background:var(--glass-tile);overflow:hidden}
+        .stat-fill{height:100%;border-radius:11px;background:linear-gradient(90deg,var(--accent),var(--accent-secondary));transition:width .6s var(--spring)}
+        .stat-n{width:34px;text-align:right;font-weight:700;font-size:14px}
+        .studio-actions{display:flex;gap:10px;margin-top:12px}
+        .studio-actions .liquid-pill-btn:first-child{flex:1}
     </style>
 </head>
 <body>
@@ -1244,6 +1279,7 @@
 
     <header class="hero">
         <h1>Birthday Wish Engine</h1>
+        <button type="button" class="season-badge" id="seasonBadge" title="Tap to preview other seasonal themes"></button>
     </header>
 
     <section class="liquid-panel" id="mainPanel">
@@ -1291,6 +1327,51 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
             Generate Next 7 Days
         </button>
+
+        <div class="tool-row">
+            <button type="button" class="tool-btn" id="btn-month">📅 Month View</button>
+            <button type="button" class="tool-btn" id="btn-search">🔍 Search</button>
+            <button type="button" class="tool-btn" id="btn-stats">📊 Statistics</button>
+            <button type="button" class="tool-btn" id="btn-studio">🎨 Create Wish</button>
+        </div>
+    </section>
+
+    <section id="toolArea">
+        <div class="tool-panel" id="tool-month">
+            <div class="tool-head">
+                <select class="url-input" id="monthSel" style="flex:1 1 160px;width:auto"></select>
+                <button type="button" class="tool-chip hl" id="monthGenBtn">✨ Generate Wishes for this Month (optional)</button>
+            </div>
+            <div class="tool-sub" id="monthCount"></div>
+            <div class="p-list" id="monthList"></div>
+        </div>
+
+        <div class="tool-panel" id="tool-search">
+            <input type="search" class="url-input" id="searchInput" placeholder="Search by name or registration number…" autocomplete="off">
+            <div class="tool-sub" id="searchCount" style="margin-top:10px"></div>
+            <div class="p-list" id="searchList"></div>
+        </div>
+
+        <div class="tool-panel" id="tool-stats">
+            <div class="tool-sub" id="statsTotal"></div>
+            <div id="statsBars"></div>
+        </div>
+
+        <div class="tool-panel" id="tool-studio">
+            <div class="studio-row">
+                <input type="text" class="url-input" id="studioName" placeholder="Type the birthday person's name" maxlength="60">
+                <button type="button" class="tool-chip" id="stPhotoBtn">📷 Add Photo</button>
+                <button type="button" class="tool-chip" id="stTplBtn">🖼️ Change Template</button>
+                <input type="file" id="stPhotoIn" accept="image/*" hidden>
+                <input type="file" id="stTplIn" accept="image/*" hidden>
+            </div>
+            <div class="tool-sub" id="studioStatus"></div>
+            <div class="canvas-stage" id="studioStage"><canvas id="studioCanvas"></canvas></div>
+            <div class="studio-actions">
+                <button type="button" class="liquid-pill-btn btn-glass-save" id="stSave">Save Image</button>
+                <button type="button" class="liquid-pill-btn btn-glass-whatsapp" id="stWa" aria-label="Share on WhatsApp">WhatsApp</button>
+            </div>
+        </div>
     </section>
 
     <!-- Initial Start Screen Celebration Stage -->
@@ -2510,7 +2591,8 @@
     // =========================================================
     // MAIN GENERATION WORKFLOW
     // =========================================================
-    async function generateWishes() {
+    async function generateWishes(monthFilter) {
+        const monthMode = typeof monthFilter === 'number';
         const genBtn = document.getElementById('generateBtn');
         genBtn.disabled = true;
         const resultsContainer = document.getElementById('results');
@@ -2540,23 +2622,25 @@
 
                 const daysUntil = getDaysUntilBirthday(bdayParsed.month, bdayParsed.day);
 
-                if (daysUntil >= 0 && daysUntil <= 6) {
+                if (monthMode ? bdayParsed.month === monthFilter : (daysUntil >= 0 && daysUntil <= 6)) {
                     upcomingBirthdays.push({
                         name,
                         bdayString,
                         photo,
-                        daysUntil
+                        daysUntil,
+                        day: bdayParsed.day,
+                        month: bdayParsed.month
                     });
                 }
             }
 
-            upcomingBirthdays.sort((a, b) => a.daysUntil - b.daysUntil);
+            upcomingBirthdays.sort(monthMode ? (a, b) => a.day - b.day : (a, b) => a.daysUntil - b.daysUntil);
 
             if (upcomingBirthdays.length === 0) {
                 resultsContainer.innerHTML = `
                     <div class="status-card">
                         <strong>No upcoming birthdays</strong><br><br>
-                        No members found celebrating in the next 7 days.
+                        ${monthMode ? 'No birthdays found in ' + MONTHS[monthFilter - 1] + '.' : 'No members found celebrating in the next 7 days.'}
                     </div>
                 `;
                 genBtn.disabled = false;
@@ -2580,6 +2664,8 @@
                 const driveIdOrUrl = getDriveIdOrUrl(data.photo);
 
                 let badgeText = "";
+                if (monthMode) badgeText = `${MONTHS[data.month - 1].slice(0, 3)} ${data.day} • ${data.bdayString}`;
+                else
                 if (data.daysUntil === 0) badgeText = `Today • ${data.bdayString}`;
                 else if (data.daysUntil === 1) badgeText = `Tomorrow • ${data.bdayString}`;
                 else badgeText = `In ${data.daysUntil} Days • ${data.bdayString}`;
@@ -2817,6 +2903,291 @@
             genBtn.disabled = false;
         }
     }
+
+    // =========================================================
+    // NEW: DATA CACHE (sheet is fetched once, reused by all tools)
+    // =========================================================
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const MON3 = MONTHS.map(m => m.slice(0, 3));
+    const byId = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const curMonth = new Date().getMonth() + 1;
+    let peopleCache = null, peopleKey = '', openTool = null;
+
+    async function getPeople() {
+        const f = byId('excelUpload').files[0];
+        const key = f ? `f:${f.name}:${f.size}:${f.lastModified}` : `u:${byId('sheetUrlInput').value.trim() || DEFAULT_SHEET_URL}`;
+        if (peopleCache && peopleKey === key) return peopleCache;
+        const rows = await loadSpreadsheetData();
+        const list = [];
+        rows.forEach(r => {
+            const x = extractRowFields(r);
+            if (!x.name || !x.bdayString) return;
+            const md = extractMonthAndDay(x.bdayString);
+            if (!md) return;
+            let reg = '';
+            for (const k in r) {
+                if (/reg|admission|member\s*(no|id)|index|(^|\W)id($|\W)/i.test(k) && String(r[k]).trim()) { reg = String(r[k]).trim(); break; }
+            }
+            list.push({ _id: list.length, name: x.name, reg, bday: x.bdayString, photo: x.photo, month: md.month, day: md.day });
+        });
+        peopleCache = list; peopleKey = key;
+        return list;
+    }
+
+    function rowHTML(p) {
+        const d = getDaysUntilBirthday(p.month, p.day);
+        const chip = d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : d <= 30 ? `In ${d} days` : '';
+        return `<div class="p-row"><div class="p-day"><b>${p.day}</b><span>${MON3[p.month - 1]}</span></div>
+            <div class="p-info"><div class="p-name">${esc(p.name)}</div><div class="p-sub">${p.reg ? 'Reg: ' + esc(p.reg) + ' · ' : ''}${esc(p.bday)}</div></div>
+            ${chip ? `<span class="day-chip${d === 0 ? ' is-today' : ''}">${chip}</span>` : ''}
+            <button type="button" class="mini-btn" data-wish="${p._id}" title="Create wish image">🎂</button></div>`;
+    }
+    const toolMsg = (id, html) => { byId(id).innerHTML = `<div class="tool-msg">${html}</div>`; };
+
+    // ---------- 1. Month view (list only; wishes optional) ----------
+    byId('monthSel').innerHTML = MONTHS.map((n, i) => `<option value="${i + 1}">${n}</option>`).join('');
+    byId('monthSel').value = curMonth;
+    byId('monthSel').addEventListener('change', renderMonth);
+    byId('monthGenBtn').addEventListener('click', () => {
+        generateWishes(+byId('monthSel').value);
+        byId('results').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    async function renderMonth() {
+        const m = +byId('monthSel').value;
+        byId('monthCount').textContent = '';
+        toolMsg('monthList', '<div class="spinner" style="margin:0 auto 10px"></div>Loading birthdays…');
+        try {
+            const ppl = (await getPeople()).filter(p => p.month === m).sort((a, b) => a.day - b.day || a.name.localeCompare(b.name));
+            if (+byId('monthSel').value !== m) return;
+            byId('monthCount').textContent = `${ppl.length} birthday${ppl.length === 1 ? '' : 's'} in ${MONTHS[m - 1]}`;
+            byId('monthList').innerHTML = ppl.length ? ppl.map(rowHTML).join('') : '<div class="tool-msg">No birthdays this month 🎈</div>';
+        } catch (e) { toolMsg('monthList', '⚠️ ' + esc(e.message)); }
+    }
+
+    // ---------- 2. Search by name / registration number ----------
+    let searchTimer = 0;
+    async function runSearch() {
+        const q = byId('searchInput').value.trim().toLowerCase();
+        if (!q) { byId('searchList').innerHTML = ''; return; }
+        try {
+            const toks = q.split(/\s+/);
+            const hits = (await getPeople()).filter(p => { const h = (p.name + ' ' + p.reg).toLowerCase(); return toks.every(t => h.includes(t)); })
+                .sort((a, b) => a.name.localeCompare(b.name));
+            byId('searchCount').textContent = `${hits.length} match${hits.length === 1 ? '' : 'es'}${hits.length > 40 ? ' (showing first 40)' : ''}`;
+            byId('searchList').innerHTML = hits.length ? hits.slice(0, 40).map(rowHTML).join('') : '<div class="tool-msg">No one found 🔍</div>';
+        } catch (e) { toolMsg('searchList', '⚠️ ' + esc(e.message)); }
+    }
+    byId('searchInput').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 150); });
+
+    // ---------- 3. Statistics ----------
+    async function renderStats() {
+        toolMsg('statsBars', 'Loading…');
+        try {
+            const all = await getPeople(), c = Array(12).fill(0);
+            all.forEach(p => c[p.month - 1]++);
+            const mx = Math.max(1, ...c);
+            byId('statsTotal').textContent = `${all.length} birthdays in total • tap a month to see its list`;
+            byId('statsBars').innerHTML = c.map((n, i) => `<div class="stat-row${i + 1 === curMonth ? ' cur' : ''}" data-month="${i + 1}"><span class="stat-m">${MON3[i]}</span><div class="stat-bar"><div class="stat-fill" style="width:${n / mx * 100}%"></div></div><span class="stat-n">${n}</span></div>`).join('');
+        } catch (e) { toolMsg('statsBars', '⚠️ ' + esc(e.message)); }
+    }
+
+    // ---------- Tool switcher ----------
+    const TOOLS = ['month', 'search', 'stats', 'studio'];
+    function showTool(id) {
+        openTool = id;
+        TOOLS.forEach(t => { byId('tool-' + t).classList.toggle('open', t === id); byId('btn-' + t).classList.toggle('active', t === id); });
+        if (id === 'month') renderMonth();
+        else if (id === 'stats') renderStats();
+        else if (id === 'studio') initStudio();
+        else {
+            const cnt = byId('searchCount');
+            cnt.textContent = 'Loading birthday data…';
+            getPeople().then(() => { cnt.textContent = 'Type a name or registration number'; runSearch(); }).catch(e => { cnt.textContent = '⚠️ ' + e.message; });
+            byId('searchInput').focus({ preventScroll: true });
+        }
+        byId('tool-' + id).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    function toggleTool(id) {
+        if (openTool !== id) return showTool(id);
+        openTool = null;
+        TOOLS.forEach(t => { byId('tool-' + t).classList.remove('open'); byId('btn-' + t).classList.remove('active'); });
+    }
+    TOOLS.forEach(t => byId('btn-' + t).addEventListener('click', () => toggleTool(t)));
+    byId('toolArea').addEventListener('click', e => {
+        const w = e.target.closest('[data-wish]');
+        if (w && peopleCache) return openStudioFor(peopleCache[+w.dataset.wish]);
+        const s = e.target.closest('[data-month]');
+        if (s) { byId('monthSel').value = s.dataset.month; showTool('month'); }
+    });
+
+    // ---------- 4. Create wish from scratch (default template auto-loaded) ----------
+    const FAB_CTRL = { cornerColor: '#ffffff', cornerStrokeColor: '#0a84ff', borderColor: '#0a84ff', cornerSize: 26, touchCornerSize: 46, cornerStyle: 'circle', transparentCorners: false, objectCaching: false };
+    const STUDIO_TIP = 'Drag to move • Pull corners to resize • Double-tap text to edit';
+    let studio = null, studioInit = null;
+    const numVal = id => parseInt(byId(id).value, 10);
+
+    function setStudioTemplate(img, scale) {
+        const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
+        const bg = new fabric.Image(img, { originX: 'left', originY: 'top', objectCaching: false });
+        if (!studio) {
+            const fab = new fabric.Canvas('studioCanvas', { preserveObjectStacking: true, enableRetinaScaling: false });
+            const text = new fabric.Textbox(byId('studioName').value.trim() || 'Name Here', Object.assign({
+                left: numVal('nameX') * scale, top: numVal('nameY') * scale, width: 400 * scale, fontSize: numVal('fontSize') * scale,
+                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', fontWeight: 'bold',
+                fill: byId('textColor').value, textAlign: 'center', originX: 'center', originY: 'center'
+            }, FAB_CTRL));
+            fab.setWidth(W); fab.setHeight(H); fab.add(text);
+            studio = { fab, text, photo: null, W, H, scale, entry: { fabCanvas: fab, stage: byId('studioStage'), origW: W, origH: H } };
+        } else {
+            const kx = W / studio.W, ky = H / studio.H;
+            studio.fab.getObjects().forEach(o => { o.set({ left: o.left * kx, top: o.top * ky, scaleX: o.scaleX * kx, scaleY: o.scaleY * kx }); o.setCoords(); });
+            studio.fab.setWidth(W); studio.fab.setHeight(H);
+            Object.assign(studio, { W, H, scale: studio.scale * kx });
+            Object.assign(studio.entry, { origW: W, origH: H });
+        }
+        studio.fab.setBackgroundImage(bg, studio.fab.renderAll.bind(studio.fab));
+        syncCanvasDisplaySize(studio.entry);
+    }
+
+    function initStudio() {
+        if (studio) return Promise.resolve();
+        if (studioInit) return studioInit;
+        byId('studioStatus').textContent = 'Loading default template…';
+        studioInit = loadTemplateSafely()
+            .then(({ img, scale }) => { setStudioTemplate(img, scale); byId('studioStatus').textContent = STUDIO_TIP; })
+            .catch(() => { byId('studioStatus').textContent = 'Default template could not load — tap "Change Template" to upload one.'; })
+            .finally(() => { studioInit = null; });
+        return studioInit;
+    }
+
+    function setStudioPhoto(img) {
+        const o = studio.photo, s = studio.scale;
+        const p = buildFabricPhoto(img, o ? o.left : numVal('photoX') * s, o ? o.top : numVal('photoY') * s, o ? o.getScaledWidth() : numVal('photoW') * s);
+        if (o) studio.fab.remove(o);
+        studio.photo = p; studio.fab.add(p); studio.fab.sendToBack(p); studio.fab.setActiveObject(p); studio.fab.renderAll();
+    }
+
+    function pickImage(file, maxDim, cb) {
+        const url = URL.createObjectURL(file), im = new Image();
+        im.onload = async () => { URL.revokeObjectURL(url); cb((await resizeImageElement(im, maxDim)).img); };
+        im.onerror = () => URL.revokeObjectURL(url);
+        im.src = url;
+    }
+
+    async function openStudioFor(p) {
+        showTool('studio');
+        byId('studioName').value = p.name;
+        await initStudio();
+        if (!studio) return;
+        studio.text.set('text', p.name);
+        const src = getDriveIdOrUrl(p.photo);
+        if (studio.photo && !src) { studio.fab.remove(studio.photo); studio.photo = null; }
+        studio.fab.renderAll();
+        if (src) { try { setStudioPhoto(await loadImageSafe(src)); } catch (e) { showToast('Photo could not be loaded — add one manually.'); } }
+    }
+
+    byId('studioName').addEventListener('input', e => { if (studio) { studio.text.set('text', e.target.value || 'Name Here'); studio.fab.renderAll(); } });
+    byId('stPhotoBtn').addEventListener('click', () => byId('stPhotoIn').click());
+    byId('stTplBtn').addEventListener('click', () => byId('stTplIn').click());
+    byId('stPhotoIn').addEventListener('change', async e => {
+        const f = e.target.files[0]; e.target.value = '';
+        if (!f) return;
+        await initStudio();
+        if (!studio) return showToast('Pick a template first.');
+        pickImage(f, 680, setStudioPhoto);
+    });
+    byId('stTplIn').addEventListener('change', e => {
+        const f = e.target.files[0]; e.target.value = '';
+        if (f) pickImage(f, window.innerWidth <= 768 ? 1440 : 2048, img => { setStudioTemplate(img, 1); byId('studioStatus').textContent = STUDIO_TIP; });
+    });
+    byId('stSave').addEventListener('click', async () => {
+        if (!studio) return showToast('Template is still loading…');
+        studio.fab.discardActiveObject(); studio.fab.renderAll();
+        const fileName = `Birthday_${(byId('studioName').value.trim() || 'Wish').replace(/\s+/g, '_')}.png`;
+        const blob = await new Promise(r => studio.fab.lowerCanvasEl.toBlob(r, 'image/png', 1));
+        const file = new File([blob], fileName, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ files: [file], title: fileName }); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+        }
+        const a = document.createElement('a');
+        a.download = fileName; a.href = URL.createObjectURL(blob);
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    });
+    byId('stWa').addEventListener('click', () => {
+        if (!studio) return showToast('Template is still loading…');
+        shareCanvasToWhatsApp(studio.fab, byId('studioName').value.trim() || 'Friend', 99);
+    });
+    window.addEventListener('resize', () => { if (studio) syncCanvasDisplaySize(studio.entry); });
+
+    // =========================================================
+    // NEW: SEASONAL THEMES (auto by month) + FALLING-ELEMENT FX
+    // a = accent, b = accent 2, o = 4 background orbs, fx = particles ('o' = soft dot), up = rise instead of fall
+    // =========================================================
+    const SEASONS = {
+        1:  { i: '🎆', m: 'New Year Winter',   a: '#ffb020', b: '#4aa8ff', o: ['#3a86ff','#ffbe0b','#8338ec','#4cc9f0'], fx: ['❄️','✨','o','o'] },
+        2:  { i: '💖', m: 'Valentine Season',  a: '#ff2d6f', b: '#c13cff', o: ['#ff4d8d','#ff9ebb','#c13cff','#ff6b6b'], fx: ['❤️','💖','🌹','💗'], up: 1 },
+        3:  { i: '🌸', m: 'Spring Blossom',    a: '#34c759', b: '#ff7eb6', o: ['#7bed9f','#ff9ff3','#feca57','#54a0ff'], fx: ['🌸','🌱','🌼'] },
+        4:  { i: '🪔', m: 'Aluth Awurudu • සුබ අලුත් අවුරුද්දක් වේවා!', a: '#ff8a00', b: '#d62828', o: ['#ff9f1c','#e63946','#ffd166','#f77f00'], fx: ['🪔','🌺','✨','🎆'], up: 1 },
+        5:  { i: '🏮', m: 'Vesak Glow',        a: '#ffc107', b: '#ff7043', o: ['#ffd54f','#ff8a65','#fff176','#4fc3f7'], fx: ['🏮','✨','🪷'], up: 1 },
+        6:  { i: '☀️', m: 'Summer Vibes',      a: '#ff9500', b: '#00b4d8', o: ['#ffd60a','#00b4d8','#ff7b00','#48cae4'], fx: ['o','o','☀️','🍉'], up: 1 },
+        7:  { i: '🏖️', m: 'Beach Summer',      a: '#00b4d8', b: '#ff9f1c', o: ['#00c2ff','#ffd60a','#2ec4b6','#ff7f50'], fx: ['o','o','🌊','🐚','🌴'], up: 1 },
+        8:  { i: '🌻', m: 'Sunset Summer',     a: '#ff6b35', b: '#e63e8f', o: ['#ff7b54','#ffb26b','#e84a8f','#ffd460'], fx: ['🌻','☀️','o','🦋'], up: 1 },
+        9:  { i: '🍂', m: 'Early Autumn',      a: '#e0821d', b: '#a0522d', o: ['#f39c12','#d35400','#e67e22','#c0873f'], fx: ['🍂','🍃','🍁'] },
+        10: { i: '🎃', m: 'Happy Halloween',   a: '#ff7518', b: '#8e44ad', o: ['#ff7518','#6a1b9a','#2d0a4e','#ff9f1c'], fx: ['🎃','🦇','👻','🕸️'] },
+        11: { i: '🍁', m: 'Autumn Season',     a: '#c2571a', b: '#8b4513', o: ['#d2691e','#b22222','#daa520','#8b4513'], fx: ['🍁','🍂','🌰'] },
+        12: { i: '❄️', m: 'Winter Wonderland', a: '#4aa8ff', b: '#ef4444', o: ['#38bdf8','#e0f2fe','#ef4444','#22c55e'], fx: ['❄️','❄️','o','o','🎄'] }
+    };
+
+    let fxRaf = 0, fxW = innerWidth, fxH = innerHeight;
+    function startFx(S) {
+        cancelAnimationFrame(fxRaf);
+        let cv = byId('seasonFx');
+        if (!cv) { cv = document.createElement('canvas'); cv.id = 'seasonFx'; document.body.appendChild(cv); }
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), ctx = cv.getContext('2d');
+        const fit = () => { fxW = innerWidth; fxH = innerHeight; cv.width = fxW * dpr; cv.height = fxH * dpr; };
+        fit(); window.onresize = fit;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const sprites = S.fx.map(g => {
+            const c = document.createElement('canvas'); c.width = c.height = 40;
+            const x = c.getContext('2d');
+            if (g === 'o') { x.shadowColor = S.a; x.shadowBlur = 6; x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.arc(20, 20, 7, 0, 6.283); x.fill(); }
+            else { x.font = '26px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(g, 20, 22); }
+            return c;
+        });
+        const mk = init => ({ x: Math.random() * fxW, y: init ? Math.random() * fxH : (S.up ? fxH + 30 : -30), s: .45 + Math.random() * .7, v: .5 + Math.random() * 1.1, ph: Math.random() * 6.28, sw: .4 + Math.random(), a: .55 + Math.random() * .4, sp: sprites[(Math.random() * sprites.length) | 0] });
+        const ps = Array.from({ length: innerWidth <= 768 ? 28 : 46 }, () => mk(true));
+        (function tick() {
+            ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+            for (const p of ps) {
+                p.ph += .02; p.y += S.up ? -p.v : p.v; p.x += Math.sin(p.ph) * p.sw;
+                if (S.up ? p.y < -30 : p.y > fxH + 30) Object.assign(p, mk(false));
+                const r = Math.sin(p.ph * .7) * .6, c = Math.cos(r) * dpr, s = Math.sin(r) * dpr, d = 40 * p.s;
+                ctx.globalAlpha = p.a; ctx.setTransform(c, s, -s, c, p.x * dpr, p.y * dpr);
+                ctx.drawImage(p.sp, -d / 2, -d / 2, d, d);
+            }
+            fxRaf = requestAnimationFrame(tick);
+        })();
+    }
+
+    function applySeason(m) {
+        const S = SEASONS[m], st = document.documentElement.style;
+        st.setProperty('--accent', S.a); st.setProperty('--accent-secondary', S.b);
+        st.setProperty('--accent-glow', S.a + '66'); st.setProperty('--chip-bg', S.a + '2e'); st.setProperty('--chip-border', S.a + '59');
+        S.o.forEach((h, i) => st.setProperty('--orb-' + (i + 1), `radial-gradient(circle, ${h}a6 0%, ${h}00 70%)`));
+        document.documentElement.dataset.season = m;
+        byId('seasonBadge').textContent = `${S.i} ${S.m}`;
+        startFx(S);
+    }
+    let previewMonth = curMonth;
+    byId('seasonBadge').addEventListener('click', () => {
+        previewMonth = previewMonth % 12 + 1;
+        applySeason(previewMonth);
+        showToast(`Theme preview: ${MONTHS[previewMonth - 1]} (reload to return to the current month)`);
+    });
+    applySeason(curMonth);
 </script>
 </body>
 </html>
